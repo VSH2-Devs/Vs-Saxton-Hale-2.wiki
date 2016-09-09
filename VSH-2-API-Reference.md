@@ -46,6 +46,8 @@
 `float flLastShot` - get/set the last time a player fired/swung their weapon
 
 ### Methods
+`public BaseFighter(const int ind, bool uid=false)` - constructor for BaseFighter, gives you the option to make an instance using a player's entity index or, if uid is set to true, a player's userid.
+
 `public void ConvertToMinion(const float time)` - converts a player to a minion, automatically sets bIsMinion to true
 
 `public int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att)` - spawns a weapon to a player
@@ -75,3 +77,35 @@
 `public void ClimbWall(const int weapon, const float upwardvel, const float health, const bool attackdelay)` - makes a player climb a wall as long the wall is 90 degrees (more or less).
 
 `public void HelpPanelClass()` - sends a help panel to a player telling them about the class and their changes based on what class the player is
+
+##methodmap BaseBoss - derives from BaseFigher, this is the methodmap all bosses build from
+###Properties
+`int iHealth`
+
+`int iMaxHealth`
+
+`int iType`
+
+`int iClimbs`
+
+`int iStabbed`
+
+`int iMarketted`
+
+`int iDifficulty`
+
+`bool bIsBoss`
+
+`bool bSetOnSpawn`
+
+`bool bUsedUltimate`
+
+`float flSpeed`
+
+`float flCharge`
+
+`float flRAGE`
+
+`float flKillSpree`
+
+`float flWeighDown`
