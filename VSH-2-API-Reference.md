@@ -115,8 +115,72 @@ ALSO NOTE: All the ability and charge properties do not have to be used for what
 You can actually use `flWeighDown` or any others to control a completely different ability.
 Or even better, make your own if necessary.
 ###Methods
+`public BaseBoss(const int ind, bool uid = false)` - constructor to make a player as an instance of BaseBoss, works the same as the constructor for BaseFighter see `public BaseFighter(const int ind, bool uid=false)` on how to use.
+
 `public void ConvertToBoss()` - this method sets the bIsBoss property depending what bSetOnSpawn is set to, sets flRAGE to 0.0 and calls _MakePlayerBoss. It's better to use MakeBossAndSwitch.
 
 `public void GiveRage(const int damage)` - generic health based calculated method to give rage to the boss, the formula works as `( damage/sqrt(currentHealth)*4.0 )`. If necessary, you can make your own for your custom bosses
 
 `public void MakeBossAndSwitch(const int type)` - This function sets bSetOnSpawn to true, sets the boss type based on what `type` is, calls `ConvertToBoss()`, and forces the player to be team switched to BLU. Use this method over `ConvertToBoss()`.
+
+
+#Gamemode Manager API (modules/gamemode.sp)
+##methodmap VSHGameMode - controls the VSH mod and functionality
+### Properties
+`int iRoundState` - get/set the current Round State of the gamemode. Here's the enum for it.
+```c++
+enum /* VSH2 Round States */
+{
+	StateDisabled = -1,
+	StateStarting = 0,
+	StateRunning = 1,
+	StateEnding = 2,
+};
+```
+
+`int iSpecial` - get/set the predetermined boss type to be used when a player becomes a boss (this is overrode if the player set their boss OR if the admin used the set special commands to forcefully change it. If iSpecial is -1, then it'll pick a random boss between 0 and MAXBOSS define)
+
+`int iPlaying` - gets the amount of LIVING, non-Boss players
+
+`int iHealthBar` - get/set the healthbar entity index (please don't touch this unless you know what you're doing)
+
+`int iHealthBarState` - get/set the state of the healthbar which usually just changes its color...
+
+`int iHealthBarPercent` - get/set the percentage byte of the health bar from 0 to 255, setting the health bar automatically clamps the value between 0 and 255 so you can set it with unsafe numbers if you want.
+
+`int iTotalMaxHealth` - get/set the Total Max health for all current bosses.
+
+`int iTimeLeft` - get/set the time left for the last player showdown timer.
+
+`int iRoundCount` - get/set the amount of rounds that have been played
+
+`int iHealthChecks` - get/set the amount of times players have used the Check Health command.
+
+`bool bSteam` - if steam tools is included and enabled, get/set if the plugin should use Steam (this is mainly for setting the game server's description to something else)
+
+`bool bPointReady` - get/set if the control point is ready.
+
+`float flHealthTime` - get/set the last time a health check was performed.
+
+`float flMusicTime` - get/set the amount of time a song is (this is for setting how long background music is)
+
+`BaseBoss hNextBoss` - get/set the handle of a BaseBoss instance to be the next chosen boss player (ALWAYS CHECK IF THIS IS 0): NOTE: THIS IS NOT A REAL HANDLE TYPE.
+
+###Methods
+`public BaseBoss GetRandomBoss(const bool balive)` - gets a random boss and allows you to get a living or dead boss
+
+`public BaseBoss GetBossByType(const bool balive, const int type)` - this is the same as `GetRandomBoss` but it allows you to also get a random boss by type.
+
+`public void CheckArena(const bool type)` - presets the Arena control point enable time.
+
+`public BaseBoss FindNextBoss()` - gets the player that will become the next boss via queue points.
+
+`public int CountMinions(const bool balive)` - counts all players that have bIsMinion set to true and allows you to count living or dead.
+
+`public int CountBosses(const bool balive)` - same as CountMinions but for bosses, you check if you want to count only living bosses.
+
+`public int GetTotalBossHealth()` - returns the total current boss health of each individual boss.
+
+`public void SearchForItemPacks()` - scans the map for ammo and health packs to replace and if there's none, it'll spawn health and ammo packs in the player spawn.
+
+`public void UpdateBossHealth()` - self explanatory, gets the total boss health and does a percentage calculation between 0 and 255 and sets the healthbar based on that.
