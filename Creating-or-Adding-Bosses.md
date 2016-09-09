@@ -53,3 +53,62 @@ public void AddMyBossToMenu ( Menu& menu )
 }
 ```
 PLEASE REMEMBER TO SET THE 'x' TO YOUR BOSS' BOSS ID OR ELSE IT WON'T WORK.
+
+#Adding functionality to your Boss
+Assuming you've finished up your boss methodmap and source file, then we're ready to make the plugin use our new boss!
+
+The 1st step, as mentioned in the intro, is to include our boss source file in bosses.sp so that it'll compile into the overall plugin.
+Example.
+```c++
+#include "base.sp"	/* DO NOT DELETE/MODIFY THIS LINE */
+
+#include "gamemode.sp"
+VSHGameMode gamemode;
+/* VSHGameMode Singleton that controls the game state of the mod
+Had to place it here because methodmaps can't be forward declared (yet) and neither can methodmap properties
+*/
+
+#include "bosses/hale.sp"
+#include "bosses/vagineer.sp"
+#include "bosses/cbs.sp"
+#include "bosses/hhh.sp"
+#include "bosses/bunny.sp"
+#include "bosses/plague.sp"
+#include "bosses/myboss.sp"  //add to the end of the file for the sake of organization. Example
+```
+
+Our last step and most busy one of all is adding the boss functionality.
+
+Open up handler.sp and add your boss' Boss ID to the enum
+```c++
+enum /* Bosses */	/* When you add custom Bosses, add to the anonymous enum as the Boss' ID */
+{
+	Hale = 0,
+	Vagineer = 1,
+	CBS = 2,
+	HHHjr = 3,
+	Bunny = 4,
+	PlagueDoc = 5,
+	MyBoss = 6,  // MyBoss has the Boss ID of 6
+};
+#define MAXBOSS		6	// When adding new bosses, increase the MAXBOSS define for the newest boss id
+// In this example, I increased MAXBOSS to 6 to accomodate MyBoss into the Boss Selection logic.
+```
+
+The only thing left I can tell you is to add in your boss logic to each of the Manager Functions accordingly but I'll leave you with one last example of how to edit correctly.
+
+```java
+public void ManageBossHelp(const BaseBoss base)
+{
+	switch ( base.iType ) {
+		case -1: {}
+		case Hale:		ToCHale(base).Help();
+		case Vagineer:		ToCVagineer(base).Help();
+		case CBS:		ToCChristian(base).Help();
+		case HHHjr:		ToCHHHJr(base).Help();
+		case Bunny:		ToCBunny(base).Help();
+		case PlagueDoc:		ToCPlague(base).Help();
+		case MyBoss:		ToCMyBoss(base).Help();
+	}
+}
+```
