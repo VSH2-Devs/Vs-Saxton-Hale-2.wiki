@@ -46,32 +46,32 @@
 `float flLastShot` - get/set the last time a player fired/swung their weapon
 
 ### Methods
-`public void ConvertToMinion(const float time)` - converts a player to a minion
+`public void ConvertToMinion(const float time)` - converts a player to a minion, automatically sets bIsMinion to true
 
-`public int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att)`
+`public int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att)` - spawns a weapon to a player
 
-`public int getAmmotable(const int wepslot)`
+`public int getAmmotable(const int wepslot)` - gets the ammo table for a player's weapon in a weapon slot
 
-`public void setAmmotable(const int wepslot, const int val)`
+`public void setAmmotable(const int wepslot, const int val)` - sets the ammo table for a player's weapon in a weapon slot
 
-`public int getCliptable(const int wepslot)`
+`public int getCliptable(const int wepslot)` - gets the clip table for a player's weapon in a weapon slot
 
-`public void setCliptable(const int wepslot, const int val)`
+`public void setCliptable(const int wepslot, const int val)` - sets the clip table for a player's weapon in a weapon slot
 
-`public int GetWeaponSlotIndex(const int slot)`
+`public int GetWeaponSlotIndex(const int slot)` - gets the item index of a weapon by weapon slot
 
-`public void SetWepInvis(const int alpha)`
+`public void SetWepInvis(const int alpha)` - sets the alpha of a weapon so it can be transparent (255 for no transparent, 0 for completely invisible)
 
-`public void SetOverlay(const char[] strOverlay)`
+`public void SetOverlay(const char[] strOverlay)` - puts an overlay on a player's screen
 
-`public void TeleToSpawn(int team = 0)`
+`public void TeleToSpawn(int team = 0)` - teleports a player to spawn, depending what team spawn.
 
-`public void IncreaseHeadCount()`
+`public void IncreaseHeadCount()` - if using demoman swords, increases the head count and applies the buff
 
-`public void SpawnSmallHealthPack(int ownerteam=0)`
+`public void SpawnSmallHealthPack(int ownerteam=0)` - spawns a health pack at a player's origin
 
-`public void ForceTeamChange(const int team)`
+`public void ForceTeamChange(const int team)` - forces a player to change to a different team
 
-`public void ClimbWall(const int weapon, const float upwardvel, const float health, const bool attackdelay)`
+`public void ClimbWall(const int weapon, const float upwardvel, const float health, const bool attackdelay)` - makes a player climb a wall as long the wall is 90 degrees (more or less).
 
-`public void HelpPanelClass()`
+`public void HelpPanelClass()` - sends a help panel to a player telling them about the class and their changes based on what class the player is
