@@ -4,3 +4,7 @@
 ###[BaseFighter Methods](https://github.com/Starblaster64/Vs-Saxton-Hale-2/wiki/VSH-2-API-Reference#methods)
 ###[BaseBoss Properties](https://github.com/Starblaster64/Vs-Saxton-Hale-2/wiki/VSH-2-API-Reference#properties-1)
 ###[BaseBoss Methods](https://github.com/Starblaster64/Vs-Saxton-Hale-2/wiki/VSH-2-API-Reference#methods-1)
+
+##[Gamemode Manager API](https://github.com/Starblaster64/Vs-Saxton-Hale-2/wiki/VSH-2-API-Reference#gamemode-manager-api-modulesgamemodesp)
+###[VSHGameMode Properties](https://github.com/Starblaster64/Vs-Saxton-Hale-2/wiki/VSH-2-API-Reference#properties-2)
+###[VSHGameMode Methods](https://github.com/Starblaster64/Vs-Saxton-Hale-2/wiki/VSH-2-API-Reference#methods-2)
