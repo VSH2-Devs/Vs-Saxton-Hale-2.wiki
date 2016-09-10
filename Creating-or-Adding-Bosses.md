@@ -60,21 +60,21 @@ Assuming you've finished up your boss methodmap and source file, then we're read
 The 1st step, as mentioned in the intro, is to include our boss source file in bosses.sp so that it'll compile into the overall plugin.
 Example.
 ```c++
-#include "base.sp"	/* DO NOT DELETE/MODIFY THIS LINE */
+#include "modules/base.sp"	/* DO NOT DELETE/MODIFY THIS LINE */
 
-#include "gamemode.sp"
+#include "modules/gamemode.sp"
 VSHGameMode gamemode;
 /* VSHGameMode Singleton that controls the game state of the mod
 Had to place it here because methodmaps can't be forward declared (yet) and neither can methodmap properties
 */
 
-#include "bosses/hale.sp"
-#include "bosses/vagineer.sp"
-#include "bosses/cbs.sp"
-#include "bosses/hhh.sp"
-#include "bosses/bunny.sp"
-#include "bosses/plague.sp"
-#include "bosses/myboss.sp"  //add to the end of the file for the sake of organization. Example
+#include "modules/bosses/hale.sp"
+#include "modules/bosses/vagineer.sp"
+#include "modules/bosses/cbs.sp"
+#include "modules/bosses/hhh.sp"
+#include "modules/bosses/bunny.sp"
+#include "modules/bosses/plague.sp"
+#include "modules/bosses/myboss.sp"  //add to the end of the file for the sake of organization. Example
 ```
 
 Our last step and most busy one of all is adding the boss functionality.
