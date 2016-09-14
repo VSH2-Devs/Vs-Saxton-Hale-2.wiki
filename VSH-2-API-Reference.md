@@ -121,7 +121,7 @@ Or even better, make your own if necessary.
 
 `public void GiveRage(const int damage)` - generic health based calculated method to give rage to the boss, the formula works as `( damage/sqrt(currentHealth)*4.0 )`. If necessary, you can make your own for your custom bosses
 
-`public void MakeBossAndSwitch(const int type)` - This function sets bSetOnSpawn to true, sets the boss type based on what `type` is, calls `ConvertToBoss()`, and forces the player to be team switched to BLU. Use this method over `ConvertToBoss()`.
+`public void MakeBossAndSwitch(const int type, bool callEvent)` - This function sets bSetOnSpawn to true, sets the boss type based on what `type` is, calls `ConvertToBoss()`, and forces the player to be team switched to BLU. Use this method over `ConvertToBoss()`. New in 1.3.0 Beta - callEvent let's you control if you want MakeBossAndSwitch to call the OnBossSelected event.
 
 
 #Gamemode Manager API (modules/gamemode.sp)
