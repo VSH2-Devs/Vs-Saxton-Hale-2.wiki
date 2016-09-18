@@ -160,6 +160,8 @@ enum /* VSH2 Round States */
 
 `bool bPointReady` - get/set if the control point is ready.
 
+`bool bMedieval` - get/set if Medieval Mode VSH2 is enabled.
+
 `float flHealthTime` - get/set the last time a health check was performed.
 
 `float flMusicTime` - get/set the amount of time a song is (this is for setting how long background music is)
