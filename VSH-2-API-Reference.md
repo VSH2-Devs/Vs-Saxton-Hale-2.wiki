@@ -186,3 +186,5 @@ enum /* VSH2 Round States */
 `public void SearchForItemPacks()` - scans the map for ammo and health packs to replace and if there's none, it'll spawn health and ammo packs in the player spawn.
 
 `public void UpdateBossHealth()` - self explanatory, gets the total boss health and does a percentage calculation between 0 and 255 and sets the healthbar based on that.
+
+`public void GetBossType()` - sets the next boss type for the new round. This is only called in `RoundStart` event
