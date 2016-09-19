@@ -156,6 +156,8 @@ enum /* VSH2 Round States */
 
 `int iHealthChecks` - get/set the amount of times players have used the Check Health command.
 
+`int iCaptures` - get/set the amount of times the Arena control point has been captured.
+
 `bool bSteam` - if steam tools is included and enabled, get/set if the plugin should use Steam (this is mainly for setting the game server's description to something else)
 
 `bool bPointReady` - get/set if the control point is ready.
