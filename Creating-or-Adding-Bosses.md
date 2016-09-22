@@ -112,3 +112,21 @@ public void ManageBossHelp(const BaseBoss base)
 	}
 }
 ```
+#Testing/Debugging your Boss
+Assuming you'd finished the boss source file, included it, and the plugin compiled successfully, VSH2 comes with a few admin/super user commands that aid in debugging.
+
+One example is the Boss Type forcing command that has many different command names.
+```c++
+	RegAdminCmd("sm_setspecial", SetNextSpecial, ADMFLAG_GENERIC);
+	RegAdminCmd("sm_halespecial", SetNextSpecial, ADMFLAG_GENERIC);
+	RegAdminCmd("sm_hale_special", SetNextSpecial, ADMFLAG_GENERIC);
+	RegAdminCmd("sm_bossspecial", SetNextSpecial, ADMFLAG_GENERIC);
+	RegAdminCmd("sm_boss_special", SetNextSpecial, ADMFLAG_GENERIC);
+	RegAdminCmd("sm_ff2special", SetNextSpecial, ADMFLAG_GENERIC);
+	RegAdminCmd("sm_ff2_special", SetNextSpecial, ADMFLAG_GENERIC);
+```
+I personally use hale_special but it is entirely up to you.
+
+The way the command works is that you use your chosen command name and the Boss ID. This basically forces the next boss player to become the boss type of mentioned boss ID.
+
+Example is that Vagineer's boss ID is 1; thus if we want the next player to forcefully become the Vagineer, we do "sm_hale_special 1". This allows you to trial and debug the boss without having the plugin apply it normally like the other default bosses. This assumes you didn't update the `MAXBOSS` define though.
