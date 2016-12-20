@@ -159,6 +159,7 @@ enum /* VSH2 Round States */
 `int iCaptures` - get/set the amount of times the Arena control point has been captured.
 
 `bool bSteam` - if steam tools is included and enabled, get/set if the plugin should use Steam (this is mainly for setting the game server's description to something else)
+
 `bool bTF2Attribs` - if TF2Attributes is included and compiled with VSH2, this gets/sets if the plugin will use TF2Attributes natives.
 
 `bool bPointReady` - get/set if the control point is ready.
