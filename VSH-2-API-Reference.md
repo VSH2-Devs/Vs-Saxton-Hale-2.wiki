@@ -1,5 +1,5 @@
-#General Boss and Player API (modules/base.sp)
-##methodmap BaseFighter - applies to both bosses and non-bosses
+# General Boss and Player API (modules/base.sp)
+## methodmap BaseFighter - applies to both bosses and non-bosses
 ### Properties
 `int userid` - returns userid of the player
 
