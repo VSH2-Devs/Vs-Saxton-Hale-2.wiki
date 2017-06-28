@@ -78,8 +78,8 @@
 
 `public void HelpPanelClass()` - sends a help panel to a player telling them about the class and their changes based on what class the player is
 
-##methodmap BaseBoss - derives from BaseFigher, this is the methodmap all bosses build from
-###Properties
+## methodmap BaseBoss - derives from BaseFigher, this is the methodmap all bosses build from
+### Properties
 `int iHealth` - get/set the current health of the boss
 
 `int iMaxHealth` - get/set the maximum health of the boss (primarily used for damage and various calculations)
@@ -114,7 +114,7 @@ ALSO NOTE: All the ability and charge properties do not have to be used for what
 
 You can actually use `flWeighDown` or any others to control a completely different ability.
 Or even better, make your own if necessary.
-###Methods
+### Methods
 `public BaseBoss(const int ind, bool uid = false)` - constructor to make a player as an instance of BaseBoss, works the same as the constructor for BaseFighter see `public BaseFighter(const int ind, bool uid=false)` on how to use.
 
 `public void ConvertToBoss()` - this method sets the bIsBoss property depending what bSetOnSpawn is set to, sets flRAGE to 0.0 and calls _MakePlayerBoss. It's better to use MakeBossAndSwitch.
@@ -124,8 +124,8 @@ Or even better, make your own if necessary.
 `public void MakeBossAndSwitch(const int type, bool callEvent)` - This function sets bSetOnSpawn to true, sets the boss type based on what `type` is, calls `ConvertToBoss()`, and forces the player to be team switched to BLU. Use this method over `ConvertToBoss()`. New in 1.3.0 Beta - callEvent let's you control if you want MakeBossAndSwitch to call the OnBossSelected event.
 
 
-#Gamemode Manager API (modules/gamemode.sp)
-##methodmap VSHGameMode - controls the VSH mod and functionality
+# Gamemode Manager API (modules/gamemode.sp)
+## methodmap VSHGameMode - controls the VSH mod and functionality
 ### Properties
 `int iRoundState` - get/set the current Round State of the gamemode. Here's the enum for it.
 ```c++
@@ -172,7 +172,7 @@ enum /* VSH2 Round States */
 
 `BaseBoss hNextBoss` - get/set the handle of a BaseBoss instance to be the next chosen boss player (ALWAYS CHECK IF THIS IS 0): NOTE: THIS IS NOT A REAL HANDLE TYPE.
 
-###Methods
+### Methods
 `public BaseBoss GetRandomBoss(const bool balive)` - gets a random boss and allows you to get a living or dead boss
 
 `public BaseBoss GetBossByType(const bool balive, const int type)` - this is the same as `GetRandomBoss` but it allows you to also get a random boss by type.
