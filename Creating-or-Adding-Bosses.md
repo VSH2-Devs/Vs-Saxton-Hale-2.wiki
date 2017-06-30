@@ -1,4 +1,4 @@
-#Intro
+# Intro
 Creating or adding bosses is tricky but (compared to VSH1) it's not difficult.
 
 There are three major files that need to be edited in order to add your boss...
@@ -14,20 +14,18 @@ The first step necessary is to add your boss source file into the 'bosses' folde
 After that, include your boss source file in bosses.sp.
 
 
-#Creating and Setting up your boss source file
+# Creating and Setting up your boss source file
 
 The first step to setting up and creating your new boss is making sure you have all the files, their file paths, and downloads ready.
 
 For the actual coding part, you first need to create a methodmap that will handle your boss' logic and mechanics.
 In the code, we MUST have our new boss methodmap inherit from BaseBoss in order to have all of our basic boss mechanics and logic like rage, speed, ability charging, etc.
-```java
+```c++
 methodmap CMyBoss < BaseBoss
 {
-	public CMyBoss(const int ind, bool uid = false)
+	public CMyBoss(const int ind, bool uid=false)
 	{
-		if (uid)
-			return view_as< CMyBoss >( BaseBoss(ind, true) );
-		return view_as< CMyBoss >( BaseBoss(ind) );
+		return view_as< CMyBoss >( BaseBoss(ind, uid) );
 	}
 }
 ```
@@ -36,7 +34,7 @@ If your boss will have custom abilities that BaseBoss doesn't provide for, you c
 
 One very necessary function that's needed in your boss source file is a casting function.
 example
-```java
+```c++
 public CMyBoss ToCMyBoss (const BaseBoss guy)
 {
 	return view_as< CMyBoss >(guy);
@@ -46,7 +44,7 @@ The purpose of this function is to cast the BaseBoss objects to your boss' metho
 
 Lastly, if you'd like your boss to be in the set boss menu.
 you should add a boss menu function like so.
-```java
+```c++
 public void AddMyBossToMenu ( Menu& menu )
 {
 	menu.AddItem("x", "My Boss");
@@ -54,14 +52,14 @@ public void AddMyBossToMenu ( Menu& menu )
 ```
 PLEASE REMEMBER TO SET THE 'x' TO YOUR BOSS' BOSS ID OR ELSE IT WON'T WORK.
 
-#Adding functionality to your Boss
+# Adding functionality to your Boss
 Assuming you've finished up your boss methodmap and source file, then we're ready to make the plugin use our new boss!
 
 The 1st step, as mentioned in the intro, is to include our boss source file in bosses.sp so that it'll compile into the overall plugin.
 Example.
 ```c++
 #include "modules/base.sp"	/* DO NOT DELETE/MODIFY THIS LINE */
-
+#include "modules/forwards.sp"
 #include "modules/gamemode.sp"
 VSHGameMode gamemode;
 /* VSHGameMode Singleton that controls the game state of the mod
@@ -81,8 +79,7 @@ Our last step and most busy one of all is adding the boss functionality.
 
 Open up handler.sp and add your boss' Boss ID to the enum
 ```c++
-enum /* Bosses */	/* When you add custom Bosses, add to the anonymous enum as the Boss' ID */
-{
+enum { /* Bosses */	/* When you add custom Bosses, add to the anonymous enum as the Boss' ID */
 	Hale = 0,
 	Vagineer = 1,
 	CBS = 2,
@@ -91,13 +88,13 @@ enum /* Bosses */	/* When you add custom Bosses, add to the anonymous enum as th
 	PlagueDoc = 5,
 	MyBoss = 6,  // MyBoss has the Boss ID of 6
 };
-#define MAXBOSS		6	// When adding new bosses, increase the MAXBOSS define for the newest boss id
+#define MAXBOSS		MyBoss + (g_hPluginsRegistered.Length)	// When adding new bosses, increase the MAXBOSS define for the newest boss id
 // In this example, I increased MAXBOSS to 6 to accomodate MyBoss into the Boss Selection logic.
 ```
 
 The only thing left I can tell you is to add in your boss logic to each of the Manager Functions accordingly but I'll leave you with one last example of how to edit correctly.
 
-```java
+```c++
 public void ManageBossHelp(const BaseBoss base)
 {
 	switch ( base.iType ) {
@@ -112,7 +109,7 @@ public void ManageBossHelp(const BaseBoss base)
 	}
 }
 ```
-#Testing/Debugging your Boss
+# Testing/Debugging your Boss
 Assuming you'd finished the boss source file, included it, and the plugin compiled successfully, VSH2 comes with a few admin/super user commands that aid in debugging.
 
 One example is the Boss Type forcing command that has many different command names.
