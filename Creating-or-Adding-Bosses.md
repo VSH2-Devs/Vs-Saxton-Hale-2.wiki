@@ -3,9 +3,9 @@ Creating or adding bosses is tricky but (compared to VSH1) it's not difficult.
 
 There are three major files that need to be edited in order to add your boss...
 
-bosses.sp
-handler.sp
-and myboss.sp
+`bosses.sp`
+`handler.sp`
+and `myboss.sp`
 
 myboss.sp is your boss source file that contains the boss' logic and mechanics.
 
