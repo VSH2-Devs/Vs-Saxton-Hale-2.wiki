@@ -7,11 +7,11 @@ There are three major files that need to be edited in order to add your boss...
 `handler.sp`
 and `myboss.sp`
 
-myboss.sp is your boss source file that contains the boss' logic and mechanics.
+`myboss.sp` is your boss source file that contains the boss' logic and mechanics.
 
 The first step necessary is to add your boss source file into the 'bosses' folder.
 
-After that, include your boss source file in bosses.sp.
+After that, include your boss source file in `bosses.sp`.
 
 
 # Creating and Setting up your boss source file
@@ -89,7 +89,6 @@ enum { /* Bosses */	/* When you add custom Bosses, add to the anonymous enum as 
 	MyBoss = 6,  // MyBoss has the Boss ID of 6
 };
 #define MAXBOSS		MyBoss + (g_hPluginsRegistered.Length)	// When adding new bosses, increase the MAXBOSS define for the newest boss id
-// In this example, I increased MAXBOSS to 6 to accomodate MyBoss into the Boss Selection logic.
 ```
 
 The only thing left I can tell you is to add in your boss logic to each of the Manager Functions accordingly but I'll leave you with one last example of how to edit correctly.
