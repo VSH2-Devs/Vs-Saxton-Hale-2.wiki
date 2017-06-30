@@ -45,7 +45,7 @@ The purpose of this function is to cast the BaseBoss objects to your boss' metho
 Lastly, if you'd like your boss to be in the set boss menu.
 you should add a boss menu function like so.
 ```c++
-public void AddMyBossToMenu ( Menu& menu )
+public void AddMyBossToMenu ( Menu menu )
 {
 	menu.AddItem("x", "My Boss");
 }
