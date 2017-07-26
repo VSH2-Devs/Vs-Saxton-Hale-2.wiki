@@ -123,6 +123,8 @@ Or even better, make your own if necessary.
 
 `public void MakeBossAndSwitch(const int type, bool callEvent)` - This function sets bSetOnSpawn to true, sets the boss type based on what `type` is, calls `ConvertToBoss()`, and forces the player to be team switched to BLU. Use this method over `ConvertToBoss()`. New in 1.3.0 Beta - callEvent let's you control if you want MakeBossAndSwitch to call the OnBossSelected event.
 
+`public void DoGenericStun(const float rageDist)` - generic rage stun that's commonly used by many VSH/FF2 bosses but as a function. TODO: add modifiable stun time as argument. `rageDist` specifies the max distance radius, anyone (players, buildings) within the radius will be stunned.
+
 
 # Gamemode Manager API (modules/gamemode.sp)
 ## methodmap VSHGameMode - controls the VSH mod and functionality
