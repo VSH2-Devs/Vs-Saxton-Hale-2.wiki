@@ -1,270 +1,270 @@
 # General Boss and Player API (modules/base.sp)
 ## methodmap BaseFighter - applies to both bosses and non-bosses
 ### Properties
-```cpp
+```c++
 int userid
 ```
 - returns userid of the player
 
-```cpp
+```c++
 int index
 ```
 - returns entity index of the player
 
-```cpp
+```c++
 int iQueue
 ```
 - get/set the Queue points of a player (this uses the array as backup while saving to cookies)
 
-```cpp
+```c++
 int iPresetType
 ```
 - get/set the preferred boss type of the player (this uses the array as backup while saving to cookies) 
 
-```cpp
+```c++
 int iKills
 ```
 - get/set the amount of kills a player got
 
-```cpp
+```c++
 int iHits
 ```
 - get/set the amount of times a player got hit
 
-```cpp
+```c++
 int iLives
 ```
 - get/set the amount of lives a player gets
 
-```cpp
+```c++
 int iState
 ```
 - get/set the state of a player (this data can mean any kind of state for anything)
 
-```cpp
+```c++
 int iDamage
 ```
 - get/set the damage a player did to a boss
 
-```cpp
+```c++
 int iAirDamage
 ```
 - get/set the damage a player did with the AirStrike weapon
 
-```cpp
+```c++
 int iSongPick
 ```
 - get/set the preferred song/background theme for the player
 
-```cpp
+```c++
 int iHealTarget
 ```
 - gets the index of the patient the medic is healing
 
-```cpp
+```c++
 int iOwnerBoss
 ```
 - gets the entity index of the boss who owns this player (Set this property using the boss' userid)
 
-```cpp
+```c++
 int iUberTarget
 ```
 - get/set the target of a medic's uber, (use userid when setting this property)
 
-```cpp
+```c++
 int bGlow
 ```
 - get/set if a player glows/outlines
 
-```cpp
+```c++
 bool bNearDispenser
 ```
 - gets if a player is near a dispenser
 
-```cpp
+```c++
 bool bIsMinion
 ```
 - get/set if a player is a minion to a boss (use in conjunction with iOwnerBoss so you can identify what boss made this player into a minion).
 
-```cpp
+```c++
 bool bInJump
 ```
 - get/set if a player is jumping
 
-```cpp
+```c++
 bool bNoMusic
 ```
 - get/set if a player can hear the boss music/background theme
 
-```cpp
+```c++
 float flGlowtime
 ```
 - get/set the time when a player is glowing or not (use in conjunction with bGlow)
 
-```cpp
+```c++
 float flLastHit
 ```
 - get/set the last time a player was hit
 
-```cpp
+```c++
 float flLastShot
 ```
 - get/set the last time a player fired/swung their weapon
 
 ### Methods
-```cpp
+```c++
 public BaseFighter(const int ind, bool uid=false)
 ```
 - constructor for BaseFighter, gives you the option to make an instance using a player's entity index or, if uid is set to true, a player's userid.
 
-```cpp
+```c++
 public void ConvertToMinion(const float time)
 ```
 - converts a player to a minion, automatically sets bIsMinion to true
 
-```cpp
+```c++
 public int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att)
 ```
 - spawns a weapon to a player
 
-```cpp
+```c++
 public int getAmmotable(const int wepslot)
 ```
 - gets the ammo table for a player's weapon in a weapon slot
 
-```cpp
+```c++
 public void setAmmotable(const int wepslot, const int val)
 ```
 - sets the ammo table for a player's weapon in a weapon slot
 
-```cpp
+```c++
 public int getCliptable(const int wepslot)
 ```
 - gets the clip table for a player's weapon in a weapon slot
 
-```cpp
+```c++
 public void setCliptable(const int wepslot, const int val)
 ```
 - sets the clip table for a player's weapon in a weapon slot
 
-```cpp
+```c++
 public int GetWeaponSlotIndex(const int slot)
 ```
 - gets the item index of a weapon by weapon slot
 
-```cpp
+```c++
 public void SetWepInvis(const int alpha)
 ```
 - sets the alpha of a weapon so it can be transparent (255 for no transparent, 0 for completely invisible)
 
-```cpp
+```c++
 public void SetOverlay(const char[] strOverlay)
 ```
 - puts an overlay on a player's screen
 
-```cpp
+```c++
 public void TeleToSpawn(int team = 0)
 ```
 - teleports a player to spawn, depending what team spawn.
 
-```cpp
+```c++
 public void IncreaseHeadCount()
 ```
 - if using demoman swords, increases the head count and applies the buff
 
-```cpp
+```c++
 public void SpawnSmallHealthPack(int ownerteam=0)
 ```
 - spawns a health pack at a player's origin
 
-```cpp
+```c++
 public void ForceTeamChange(const int team)
 ```
 - forces a player to change to a different team
 
-```cpp
+```c++
 public void ClimbWall(const int weapon, const float upwardvel, const float health, const bool attackdelay)
 ```
 - makes a player climb a wall as long the wall is 90 degrees (more or less).
 
-```cpp
+```c++
 public void HelpPanelClass()
 ```
 - sends a help panel to a player telling them about the class and their changes based on what class the player is
 
 ## methodmap BaseBoss - derives from BaseFigher, this is the methodmap all bosses build from
 ### Properties
-```cpp
+```c++
 int iHealth
 ```
 - get/set the current health of the boss
 
-```cpp
+```c++
 int iMaxHealth
 ```
 - get/set the maximum health of the boss (primarily used for damage and various calculations)
 
-```cpp
+```c++
 int iType
 ```
 - get/set the Boss type, it's extremely important to set the player's boss type when making them into a boss.
 
-```cpp
+```c++
 int iClimbs
 ```
 - get/set the amount of climbs a boss did (this is for limiting the amount of climbing bosses can do)
 
-```cpp
+```c++
 int iStabbed
 ```
 - get/set the amount of times the individual boss has been stabbed
 
-```cpp
+```c++
 int iMarketted
 ```
 - get/set the amount of times the individual boss has been market gardened
 
-```cpp
+```c++
 int iDifficulty
 ```
 - get/set the difficulty setting of a boss (primarily unused)
 
-```cpp
+```c++
 bool bIsBoss
 ```
 - get/set if a player is a boss.
 
-```cpp
+```c++
 bool bSetOnSpawn
 ```
 - get/set if a player is set to be a boss when they spawn (this is used in conjunction with bIsBoss)
 
-```cpp
+```c++
 bool bUsedUltimate
 ```
 - get/set if a boss used a rare ability, primarily used for abilities like rage that are only useable once but of course, you can always reset it.
 
-```cpp
+```c++
 float flSpeed
 ```
 - get/set the speed of the boss, this is primarily used for health-based movement speed.
 
-```cpp
+```c++
 float flCharge
 ```
 - get/set the right click or crouching ability charge. Depends how you coded your boss so it can charge via right click or crouching.
 
-```cpp
+```c++
 float flRAGE
 ```
 - get/set the rage ability, automatically clamps between 0.0 and 100.0
 
-```cpp
+```c++
 float flKillSpree
 ```
 - this is for getting when a boss has killed a certain amount of people under flKillingSpree's time. Look in bosses/hale.sp to see what I mean.
 
-```cpp
+```c++
 float flWeighDown
 ```
 - get/set the charge for doing the weighdown ability (NOTE: This doesn't actually control the weighdown ability, it's just a separate charge factor to control the weighdown mechanic for bosses)
@@ -274,17 +274,17 @@ ALSO NOTE: All the ability and charge properties do not have to be used for what
 You can actually use `flWeighDown` or any others to control a completely different ability.
 Or even better, make your own if necessary.
 ### Methods
-```cpp
+```c++
 public BaseBoss(const int ind, bool uid = false)
 ```
 - constructor to make a player as an instance of BaseBoss, works the same as the constructor for BaseFighter see `public BaseFighter(const int ind, bool uid=false)` on how to use.
 
-```cpp
+```c++
 public void ConvertToBoss()
 ```
 - this method sets the bIsBoss property depending what bSetOnSpawn is set to, sets flRAGE to 0.0 and calls _MakePlayerBoss. It's better to use MakeBossAndSwitch.
 
-```cpp
+```c++
 public void GiveRage(const int damage)
 ```
 - generic health based calculated method to give rage to the boss, the formula works as `( damage/sqrt(currentHealth)*4.0 )`. If necessary, you can make your own for your custom bosses
