@@ -117,39 +117,80 @@ public BaseFighter(const int ind, bool uid=false)
 ```
 - constructor for BaseFighter, gives you the option to make an instance using a player's entity index or, if uid is set to true, a player's userid.
 
-`public void ConvertToMinion(const float time)`
+```cpp
+public void ConvertToMinion(const float time)
+```
 - converts a player to a minion, automatically sets bIsMinion to true
 
-`public int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att)`
+```cpp
+public int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att)
+```
 - spawns a weapon to a player
 
-`public int getAmmotable(const int wepslot)`
+```cpp
+public int getAmmotable(const int wepslot)
+```
 - gets the ammo table for a player's weapon in a weapon slot
 
-`public void setAmmotable(const int wepslot, const int val)`
+```cpp
+public void setAmmotable(const int wepslot, const int val)
+```
 - sets the ammo table for a player's weapon in a weapon slot
 
-`public int getCliptable(const int wepslot)` - gets the clip table for a player's weapon in a weapon slot
+```cpp
+public int getCliptable(const int wepslot)
+```
+- gets the clip table for a player's weapon in a weapon slot
 
-`public void setCliptable(const int wepslot, const int val)` - sets the clip table for a player's weapon in a weapon slot
+```cpp
+public void setCliptable(const int wepslot, const int val)
+```
+- sets the clip table for a player's weapon in a weapon slot
 
-`public int GetWeaponSlotIndex(const int slot)` - gets the item index of a weapon by weapon slot
+```cpp
+public int GetWeaponSlotIndex(const int slot)
+```
+- gets the item index of a weapon by weapon slot
 
-`public void SetWepInvis(const int alpha)` - sets the alpha of a weapon so it can be transparent (255 for no transparent, 0 for completely invisible)
+```cpp
+public void SetWepInvis(const int alpha)
+```
+- sets the alpha of a weapon so it can be transparent (255 for no transparent, 0 for completely invisible)
 
-`public void SetOverlay(const char[] strOverlay)` - puts an overlay on a player's screen
+```cpp
+public void SetOverlay(const char[] strOverlay)
+```
+- puts an overlay on a player's screen
 
-`public void TeleToSpawn(int team = 0)` - teleports a player to spawn, depending what team spawn.
+```cpp
+public void TeleToSpawn(int team = 0)
+```
+- teleports a player to spawn, depending what team spawn.
 
-`public void IncreaseHeadCount()` - if using demoman swords, increases the head count and applies the buff
+```cpp
+public void IncreaseHeadCount()
+```
+- if using demoman swords, increases the head count and applies the buff
 
-`public void SpawnSmallHealthPack(int ownerteam=0)` - spawns a health pack at a player's origin
+```cpp
+public void SpawnSmallHealthPack(int ownerteam=0)
+```
+- spawns a health pack at a player's origin
 
-`public void ForceTeamChange(const int team)` - forces a player to change to a different team
+```cpp
+public void ForceTeamChange(const int team)
+```
+- forces a player to change to a different team
 
-`public void ClimbWall(const int weapon, const float upwardvel, const float health, const bool attackdelay)` - makes a player climb a wall as long the wall is 90 degrees (more or less).
+```cpp
+public void ClimbWall(const int weapon, const float upwardvel, const float health, const bool attackdelay)
+```
+- makes a player climb a wall as long the wall is 90 degrees (more or less).
 
-`public void HelpPanelClass()` - sends a help panel to a player telling them about the class and their changes based on what class the player is
+```cpp
+public void HelpPanelClass()
+```
+- sends a help panel to a player telling them about the class and their changes based on what class the player is
 
 ## methodmap BaseBoss - derives from BaseFigher, this is the methodmap all bosses build from
 ### Properties
