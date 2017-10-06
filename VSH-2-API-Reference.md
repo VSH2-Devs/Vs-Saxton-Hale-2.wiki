@@ -1,60 +1,133 @@
 # General Boss and Player API (modules/base.sp)
 ## methodmap BaseFighter - applies to both bosses and non-bosses
 ### Properties
-`int userid` - returns userid of the player
+```cpp
+int userid
+```
+- returns userid of the player
 
-`int index` - returns entity index of the player
+```cpp
+int index
+```
+- returns entity index of the player
 
-`int iQueue` - get/set the Queue points of a player (this uses the array as backup while saving to cookies)
+```cpp
+int iQueue
+```
+- get/set the Queue points of a player (this uses the array as backup while saving to cookies)
 
-`int iPresetType` - get/set the preferred boss type of the player (this uses the array as backup while saving to cookies) 
+```cpp
+int iPresetType
+```
+- get/set the preferred boss type of the player (this uses the array as backup while saving to cookies) 
 
-`int iKills` - get/set the amount of kills a player got
+```cpp
+int iKills
+```
+- get/set the amount of kills a player got
 
-`int iHits` - get/set the amount of times a player got hit
+```cpp
+int iHits
+```
+- get/set the amount of times a player got hit
 
-`int iLives` - get/set the amount of lives a player gets
+```cpp
+int iLives
+```
+- get/set the amount of lives a player gets
 
-`int iState` - get/set the state of a player (this data can mean any kind of state for anything)
+```cpp
+int iState
+```
+- get/set the state of a player (this data can mean any kind of state for anything)
 
-`int iDamage` - get/set the damage a player did to a boss
+```cpp
+int iDamage
+```
+- get/set the damage a player did to a boss
 
-`int iAirDamage` - get/set the damage a player did with the AirStrike weapon
+```cpp
+int iAirDamage
+```
+- get/set the damage a player did with the AirStrike weapon
 
-`int iSongPick` - get/set the preferred song/background theme for the player
+```cpp
+int iSongPick
+```
+- get/set the preferred song/background theme for the player
 
-`int iHealTarget` - gets the index of the patient the medic is healing
+```cpp
+int iHealTarget
+```
+- gets the index of the patient the medic is healing
 
-`int iOwnerBoss` - gets the entity index of the boss who owns this player (Set this property using the boss' userid)
+```cpp
+int iOwnerBoss
+```
+- gets the entity index of the boss who owns this player (Set this property using the boss' userid)
 
-`int iUberTarget` - get/set the target of a medic's uber, (use userid when setting this property)
+```cpp
+int iUberTarget
+```
+- get/set the target of a medic's uber, (use userid when setting this property)
 
-`int bGlow` - get/set if a player glows/outlines
+```cpp
+int bGlow
+```
+- get/set if a player glows/outlines
 
-`bool bNearDispenser` - gets if a player is near a dispenser
+```cpp
+bool bNearDispenser
+```
+- gets if a player is near a dispenser
 
-`bool bIsMinion` - get/set if a player is a minion to a boss (use in conjunction with iOwnerBoss so you can identify what boss made this player into a minion).
+```cpp
+bool bIsMinion
+```
+- get/set if a player is a minion to a boss (use in conjunction with iOwnerBoss so you can identify what boss made this player into a minion).
 
-`bool bInJump` - get/set if a player is jumping
+```cpp
+bool bInJump
+```
+- get/set if a player is jumping
 
-`bool bNoMusic` - get/set if a player can hear the boss music/background theme
+```cpp
+bool bNoMusic
+```
+- get/set if a player can hear the boss music/background theme
 
-`float flGlowtime` - get/set the time when a player is glowing or not (use in conjunction with bGlow)
+```cpp
+float flGlowtime
+```
+- get/set the time when a player is glowing or not (use in conjunction with bGlow)
 
-`float flLastHit` - get/set the last time a player was hit
+```cpp
+float flLastHit
+```
+- get/set the last time a player was hit
 
-`float flLastShot` - get/set the last time a player fired/swung their weapon
+```cpp
+float flLastShot
+```
+- get/set the last time a player fired/swung their weapon
 
 ### Methods
-`public BaseFighter(const int ind, bool uid=false)` - constructor for BaseFighter, gives you the option to make an instance using a player's entity index or, if uid is set to true, a player's userid.
+```cpp
+public BaseFighter(const int ind, bool uid=false)
+```
+- constructor for BaseFighter, gives you the option to make an instance using a player's entity index or, if uid is set to true, a player's userid.
 
-`public void ConvertToMinion(const float time)` - converts a player to a minion, automatically sets bIsMinion to true
+`public void ConvertToMinion(const float time)`
+- converts a player to a minion, automatically sets bIsMinion to true
 
-`public int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att)` - spawns a weapon to a player
+`public int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att)`
+- spawns a weapon to a player
 
-`public int getAmmotable(const int wepslot)` - gets the ammo table for a player's weapon in a weapon slot
+`public int getAmmotable(const int wepslot)`
+- gets the ammo table for a player's weapon in a weapon slot
 
-`public void setAmmotable(const int wepslot, const int val)` - sets the ammo table for a player's weapon in a weapon slot
+`public void setAmmotable(const int wepslot, const int val)`
+- sets the ammo table for a player's weapon in a weapon slot
 
 `public int getCliptable(const int wepslot)` - gets the clip table for a player's weapon in a weapon slot
 
