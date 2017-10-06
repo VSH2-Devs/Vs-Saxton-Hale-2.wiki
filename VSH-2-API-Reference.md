@@ -194,50 +194,110 @@ public void HelpPanelClass()
 
 ## methodmap BaseBoss - derives from BaseFigher, this is the methodmap all bosses build from
 ### Properties
-`int iHealth` - get/set the current health of the boss
+```cpp
+int iHealth
+```
+- get/set the current health of the boss
 
-`int iMaxHealth` - get/set the maximum health of the boss (primarily used for damage and various calculations)
+```cpp
+int iMaxHealth
+```
+- get/set the maximum health of the boss (primarily used for damage and various calculations)
 
-`int iType` - get/set the Boss type, it's extremely important to set the player's boss type when making them into a boss.
+```cpp
+int iType
+```
+- get/set the Boss type, it's extremely important to set the player's boss type when making them into a boss.
 
-`int iClimbs` - get/set the amount of climbs a boss did (this is for limiting the amount of climbing bosses can do)
+```cpp
+int iClimbs
+```
+- get/set the amount of climbs a boss did (this is for limiting the amount of climbing bosses can do)
 
-`int iStabbed` - get/set the amount of times the individual boss has been stabbed
+```cpp
+int iStabbed
+```
+- get/set the amount of times the individual boss has been stabbed
 
-`int iMarketted` - get/set the amount of times the individual boss has been market gardened
+```cpp
+int iMarketted
+```
+- get/set the amount of times the individual boss has been market gardened
 
-`int iDifficulty` - get/set the difficulty setting of a boss (primarily unused)
+```cpp
+int iDifficulty
+```
+- get/set the difficulty setting of a boss (primarily unused)
 
-`bool bIsBoss` - get/set if a player is a boss.
+```cpp
+bool bIsBoss
+```
+- get/set if a player is a boss.
 
-`bool bSetOnSpawn` - get/set if a player is set to be a boss when they spawn (this is used in conjunction with bIsBoss)
+```cpp
+bool bSetOnSpawn
+```
+- get/set if a player is set to be a boss when they spawn (this is used in conjunction with bIsBoss)
 
-`bool bUsedUltimate` - get/set if a boss used a rare ability, primarily used for abilities like rage that are only useable once but of course, you can always reset it.
+```cpp
+bool bUsedUltimate
+```
+- get/set if a boss used a rare ability, primarily used for abilities like rage that are only useable once but of course, you can always reset it.
 
-`float flSpeed` - get/set the speed of the boss, this is primarily used for health-based movement speed.
+```cpp
+float flSpeed
+```
+- get/set the speed of the boss, this is primarily used for health-based movement speed.
 
-`float flCharge` - get/set the right click or crouching ability charge. Depends how you coded your boss so it can charge via right click or crouching.
+```cpp
+float flCharge
+```
+- get/set the right click or crouching ability charge. Depends how you coded your boss so it can charge via right click or crouching.
 
-`float flRAGE` - get/set the rage ability, automatically clamps between 0.0 and 100.0
+```cpp
+float flRAGE
+```
+- get/set the rage ability, automatically clamps between 0.0 and 100.0
 
-`float flKillSpree` - this is for getting when a boss has killed a certain amount of people under flKillingSpree's time. Look in bosses/hale.sp to see what I mean.
+```cpp
+float flKillSpree
+```
+- this is for getting when a boss has killed a certain amount of people under flKillingSpree's time. Look in bosses/hale.sp to see what I mean.
 
-`float flWeighDown` - get/set the charge for doing the weighdown ability (NOTE: This doesn't actually control the weighdown ability, it's just a separate charge factor to control the weighdown mechanic for bosses)
+```cpp
+float flWeighDown
+```
+- get/set the charge for doing the weighdown ability (NOTE: This doesn't actually control the weighdown ability, it's just a separate charge factor to control the weighdown mechanic for bosses)
 
 ALSO NOTE: All the ability and charge properties do not have to be used for what they primarily control but they are aptly named so for the sake of clarity and organization.
 
 You can actually use `flWeighDown` or any others to control a completely different ability.
 Or even better, make your own if necessary.
 ### Methods
-`public BaseBoss(const int ind, bool uid = false)` - constructor to make a player as an instance of BaseBoss, works the same as the constructor for BaseFighter see `public BaseFighter(const int ind, bool uid=false)` on how to use.
+```cpp
+public BaseBoss(const int ind, bool uid = false)
+```
+- constructor to make a player as an instance of BaseBoss, works the same as the constructor for BaseFighter see `public BaseFighter(const int ind, bool uid=false)` on how to use.
 
-`public void ConvertToBoss()` - this method sets the bIsBoss property depending what bSetOnSpawn is set to, sets flRAGE to 0.0 and calls _MakePlayerBoss. It's better to use MakeBossAndSwitch.
+```cpp
+public void ConvertToBoss()
+```
+- this method sets the bIsBoss property depending what bSetOnSpawn is set to, sets flRAGE to 0.0 and calls _MakePlayerBoss. It's better to use MakeBossAndSwitch.
 
-`public void GiveRage(const int damage)` - generic health based calculated method to give rage to the boss, the formula works as `( damage/sqrt(currentHealth)*4.0 )`. If necessary, you can make your own for your custom bosses
+```cpp
+public void GiveRage(const int damage)
+```
+- generic health based calculated method to give rage to the boss, the formula works as `( damage/sqrt(currentHealth)*4.0 )`. If necessary, you can make your own for your custom bosses
 
-`public void MakeBossAndSwitch(const int type, bool callEvent)` - This function sets bSetOnSpawn to true, sets the boss type based on what `type` is, calls `ConvertToBoss()`, and forces the player to be team switched to BLU. Use this method over `ConvertToBoss()`. New in 1.3.0 Beta - callEvent let's you control if you want MakeBossAndSwitch to call the OnBossSelected event.
+```cpp
+public void MakeBossAndSwitch(const int type, bool callEvent)
+```
+- This function sets bSetOnSpawn to true, sets the boss type based on what `type` is, calls `ConvertToBoss()`, and forces the player to be team switched to BLU. Use this method over `ConvertToBoss()`. New in 1.3.0 Beta - callEvent let's you control if you want MakeBossAndSwitch to call the OnBossSelected event.
 
-`public void DoGenericStun(const float rageDist)` - generic rage stun that's commonly used by many VSH/FF2 bosses but as a function. TODO: add modifiable stun time as argument. `rageDist` specifies the max distance radius, anyone (players, buildings) within the radius will be stunned.
+```cpp
+public void DoGenericStun(const float rageDist)
+```
+- generic rage stun that's commonly used by many VSH/FF2 bosses but as a function. TODO: add modifiable stun time as argument. `rageDist` specifies the max distance radius, anyone (players, buildings) within the radius will be stunned.
 
 
 # Gamemode Manager API (modules/gamemode.sp)
