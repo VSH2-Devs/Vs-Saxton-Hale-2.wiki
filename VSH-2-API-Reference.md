@@ -289,12 +289,12 @@ public void GiveRage(const int damage)
 ```
 - generic health based calculated method to give rage to the boss, the formula works as `( damage/sqrt(currentHealth)*4.0 )`. If necessary, you can make your own for your custom bosses
 
-```cpp
+```c++
 public void MakeBossAndSwitch(const int type, bool callEvent)
 ```
 - This function sets bSetOnSpawn to true, sets the boss type based on what `type` is, calls `ConvertToBoss()`, and forces the player to be team switched to BLU. Use this method over `ConvertToBoss()`. New in 1.3.0 Beta - callEvent let's you control if you want MakeBossAndSwitch to call the OnBossSelected event.
 
-```cpp
+```c++
 public void DoGenericStun(const float rageDist)
 ```
 - generic rage stun that's commonly used by many VSH/FF2 bosses but as a function. TODO: add modifiable stun time as argument. `rageDist` specifies the max distance radius, anyone (players, buildings) within the radius will be stunned.
@@ -303,7 +303,11 @@ public void DoGenericStun(const float rageDist)
 # Gamemode Manager API (modules/gamemode.sp)
 ## methodmap VSHGameMode - controls the VSH mod and functionality
 ### Properties
-`int iRoundState` - get/set the current Round State of the gamemode. Here's the enum for it.
+```c++
+int iRoundState
+```
+- get/set the current Round State of the gamemode. Here's the enum for it.
+
 ```c++
 enum /* VSH2 Round States */
 {
@@ -314,57 +318,138 @@ enum /* VSH2 Round States */
 };
 ```
 
-`int iSpecial` - get/set the predetermined boss type to be used when a player becomes a boss (this is overrode if the player set their boss OR if the admin used the set special commands to forcefully change it. If iSpecial is -1, then it'll pick a random boss between 0 and MAXBOSS define)
+```c++
+int iSpecial
+```
+- get/set the predetermined boss type to be used when a player becomes a boss (this is overrode if the player set their boss OR if the admin used the set special commands to forcefully change it. If iSpecial is -1, then it'll pick a random boss between 0 and MAXBOSS define)
 
-`int iPlaying` - gets the amount of LIVING, non-Boss players
+```c++
+int iPlaying
+```
+- gets the amount of LIVING, non-Boss players
 
-`int iHealthBar` - get/set the healthbar entity index (please don't touch this unless you know what you're doing)
+```c++
+int iHealthBar
+```
+- get/set the healthbar entity index (please don't touch this unless you know what you're doing)
 
-`int iHealthBarState` - get/set the state of the healthbar which usually just changes its color...
+```c++
+int iHealthBarState
+```
+- get/set the state of the healthbar which usually just changes its color...
 
-`int iHealthBarPercent` - get/set the percentage byte of the health bar from 0 to 255, setting the health bar automatically clamps the value between 0 and 255 so you can set it with unsafe numbers if you want.
+```c++
+int iHealthBarPercent
+```
+- get/set the percentage byte of the health bar from 0 to 255, setting the health bar automatically clamps the value between 0 and 255 so you can set it with unsafe numbers if you want.
 
-`int iTotalMaxHealth` - get/set the Total Max health for all current bosses.
+```c++
+int iTotalMaxHealth
+```
+- get/set the Total Max health for all current bosses.
 
-`int iTimeLeft` - get/set the time left for the last player showdown timer.
+```c++
+int iTimeLeft
+```
+- get/set the time left for the last player showdown timer.
 
-`int iRoundCount` - get/set the amount of rounds that have been played
+```c++
+int iRoundCount
+```
+- get/set the amount of rounds that have been played
 
-`int iHealthChecks` - get/set the amount of times players have used the Check Health command.
+```c++
+int iHealthChecks
+```
+- get/set the amount of times players have used the Check Health command.
 
-`int iCaptures` - get/set the amount of times the Arena control point has been captured.
+```c++
+int iCaptures
+```
+- get/set the amount of times the Arena control point has been captured.
 
-`bool bSteam` - if steam tools is included and enabled, get/set if the plugin should use Steam (this is mainly for setting the game server's description to something else)
+```c++
+bool bSteam
+```
+- if steam tools is included and enabled, get/set if the plugin should use Steam (this is mainly for setting the game server's description to something else)
 
-`bool bTF2Attribs` - if TF2Attributes is included and compiled with VSH2, this gets/sets if the plugin will use TF2Attributes natives.
+```c++
+bool bTF2Attribs
+```
+- if TF2Attributes is included and compiled with VSH2, this gets/sets if the plugin will use TF2Attributes natives.
 
-`bool bPointReady` - get/set if the control point is ready.
+```c++
+bool bPointReady
+```
+- get/set if the control point is ready.
 
-`bool bMedieval` - get/set if Medieval Mode VSH2 is enabled.
+```c++
+bool bMedieval
+```
+- get/set if Medieval Mode VSH2 is enabled.
 
-`float flHealthTime` - get/set the last time a health check was performed.
+```c++
+float flHealthTime
+```
+- get/set the last time a health check was performed.
 
-`float flMusicTime` - get/set the amount of time a song is (this is for setting how long background music is)
+```c++
+float flMusicTime
+```
+- get/set the amount of time a song is (this is for setting how long background music is)
 
-`BaseBoss hNextBoss` - get/set the handle of a BaseBoss instance to be the next chosen boss player (ALWAYS CHECK IF THIS IS 0): NOTE: THIS IS NOT A REAL HANDLE TYPE.
+```c++
+BaseBoss hNextBoss
+```
+- get/set the handle of a BaseBoss instance to be the next chosen boss player (ALWAYS CHECK IF THIS IS 0): NOTE: THIS IS NOT A REAL HANDLE TYPE.
 
 ### Methods
-`public BaseBoss GetRandomBoss(const bool balive)` - gets a random boss and allows you to get a living or dead boss
+```c++
+public BaseBoss GetRandomBoss(const bool balive)
+```
+- gets a random boss and allows you to get a living or dead boss
 
-`public BaseBoss GetBossByType(const bool balive, const int type)` - this is the same as `GetRandomBoss` but it allows you to also get a random boss by type.
+```c++
+public BaseBoss GetBossByType(const bool balive, const int type)
+```
+- this is the same as `GetRandomBoss` but it allows you to also get a random boss by type.
 
-`public void CheckArena(const bool type)` - presets the Arena control point enable time.
+```c++
+public void CheckArena(const bool type)
+```
+- presets the Arena control point enable time.
 
-`public BaseBoss FindNextBoss()` - gets the player that will become the next boss via queue points.
+```c++
+public BaseBoss FindNextBoss()
+```
+- gets the player that will become the next boss via queue points.
 
-`public int CountMinions(const bool balive)` - counts all players that have bIsMinion set to true and allows you to count living or dead.
+```c++
+public int CountMinions(const bool balive)
+```
+- counts all players that have bIsMinion set to true and allows you to count living or dead.
 
-`public int CountBosses(const bool balive)` - same as CountMinions but for bosses, you check if you want to count only living bosses.
+```c++
+public int CountBosses(const bool balive)
+```
+- same as CountMinions but for bosses, you check if you want to count only living bosses.
 
-`public int GetTotalBossHealth()` - returns the total current boss health of each individual boss.
+```c++
+public int GetTotalBossHealth()
+```
+- returns the total current boss health of each individual boss.
 
-`public void SearchForItemPacks()` - scans the map for ammo and health packs to replace and if there's none, it'll spawn health and ammo packs in the player spawn.
+```c++
+public void SearchForItemPacks()
+```
+- scans the map for ammo and health packs to replace and if there's none, it'll spawn health and ammo packs in the player spawn.
 
-`public void UpdateBossHealth()` - self explanatory, gets the total boss health and does a percentage calculation between 0 and 255 and sets the healthbar based on that.
+```c++
+public void UpdateBossHealth()
+```
+- self explanatory, gets the total boss health and does a percentage calculation between 0 and 255 and sets the healthbar based on that.
 
-`public void GetBossType()` - sets the next boss type for the new round. This is only called in `RoundStart` event
+```c++
+public void GetBossType()
+```
+- sets the next boss type for the new round. This is only called in `RoundStart` event
