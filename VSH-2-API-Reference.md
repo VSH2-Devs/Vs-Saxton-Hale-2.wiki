@@ -299,6 +299,10 @@ public void DoGenericStun(const float rageDist)
 ```
 - generic rage stun that's commonly used by many VSH/FF2 bosses but as a function. TODO: add modifiable stun time as argument. `rageDist` specifies the max distance radius, anyone (players, buildings) within the radius will be stunned.
 
+```c++
+public void RemoveAllItems()
+```
+- removes ALL (cosmetics and weapons, etc) items from the boss' person. Removes weapons and their associated cosmetics, Demoman shield cosmetic, wearable cosmetics, and MvM powerup canteens.
 
 # Gamemode Manager API (modules/gamemode.sp)
 ## methodmap VSHGameMode - controls the VSH mod and functionality
