@@ -77,6 +77,11 @@ int bGlow
 - get/set if a player glows/outlines
 
 ```c++
+int iShieldDmg
+```
+- get/set the amount of damage done when not having a shield, this property is primarily to track demoman shield regeneration.
+
+```c++
 bool bNearDispenser
 ```
 - gets if a player is near a dispenser
