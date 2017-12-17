@@ -1,4 +1,5 @@
 # [Creating/Adding Bosses](https://github.com/Starblaster64/Vs-Saxton-Hale-2/wiki/Creating-or-Adding-Bosses)
+# [Adding Music to Bosses](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/Adding-Boss-Themes-Music)
 # [Modding Boss Health](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/Modifying-Overriding-Boss-Health)
 # [General Boss and Player API](https://github.com/Starblaster64/Vs-Saxton-Hale-2/wiki/VSH-2-API-Reference#general-boss-and-player-api-modulesbasesp)
 ### [BaseFighter Properties](https://github.com/Starblaster64/Vs-Saxton-Hale-2/wiki/VSH-2-API-Reference#properties)
