@@ -44,7 +44,7 @@ public void ManageMusic(char song[FULLPATH], float &time)
 }
 ```
 
-We use `strcopy` to copy the string called `CBSTheme` (which is a define macro of the song's file name) to the `song` array and then we set the time to 140.0 and BINGO you're done. When you compile and load up the game, CBS's theme will play whenever a CBS boss exists!
+We use `strcopy` to copy the string called `CBSTheme` (which is a define macro of the song's file name) to the `song` array and then we set the time to 140.0 and BINGO you're done. When you compile and load up the game, CBS's theme will play whenever a CBS boss exists or, in the case of multibosses, if the CBS player was chosen as the random boss for whose theme will play.
 
 ## Adding Multiple Songs
 In certain cases, one song isn't enough. Sometimes your player base gets tired of hearing the same song. Such a situation can be rectified by adding multiple songs to a boss! The process is extremely similar to the previous examples, the only difference is that we're setting up our boss file to precache and add multiple songs for download, then we set up `ManageMusic` to shuffle or sequence the songs you give to the boss.
@@ -93,4 +93,4 @@ public void ManageMusic(char song[FULLPATH], float &time)
 }
 ```
 
-As you can see in this example, we get a random number and use that as an index to what song will be played for the boss and how much time the song needs to play. Please Note that VSH2 will not loop over the same song, the songs are shuffled in real time and, though the same song might be picked, the `ManageMusic` function will be called again.
+As you can see in this example, we get a random number and use that as an index to what song will be played for the boss and how much time the song needs to play. The Boss methodmap itself has a property called `iSongPick` which is builtin to allow players to have an option to choose a song (on repeat). Please Note that VSH2 will not loop over the same song, the songs are shuffled in real time and, though the same song might be picked, the `ManageMusic` function will be called again.
