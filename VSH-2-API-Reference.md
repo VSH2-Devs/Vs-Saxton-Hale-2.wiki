@@ -118,82 +118,82 @@ float flLastShot
 
 ### Methods
 ```c++
-public BaseFighter(const int ind, bool uid=false)
+BaseFighter(const int ind, bool uid=false)
 ```
 - constructor for BaseFighter, gives you the option to make an instance using a player's entity index or, if uid is set to true, a player's userid.
 
 ```c++
-public void ConvertToMinion(const float time)
+void ConvertToMinion(const float time)
 ```
 - converts a player to a minion, automatically sets bIsMinion to true
 
 ```c++
-public int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att)
+int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att)
 ```
 - spawns a weapon to a player
 
 ```c++
-public int getAmmotable(const int wepslot)
+int getAmmotable(const int wepslot)
 ```
 - gets the ammo table for a player's weapon in a weapon slot
 
 ```c++
-public void setAmmotable(const int wepslot, const int val)
+ void setAmmotable(const int wepslot, const int val)
 ```
 - sets the ammo table for a player's weapon in a weapon slot
 
 ```c++
-public int getCliptable(const int wepslot)
+ int getCliptable(const int wepslot)
 ```
 - gets the clip table for a player's weapon in a weapon slot
 
 ```c++
-public void setCliptable(const int wepslot, const int val)
+ void setCliptable(const int wepslot, const int val)
 ```
 - sets the clip table for a player's weapon in a weapon slot
 
 ```c++
-public int GetWeaponSlotIndex(const int slot)
+ int GetWeaponSlotIndex(const int slot)
 ```
 - gets the item index of a weapon by weapon slot
 
 ```c++
-public void SetWepInvis(const int alpha)
+ void SetWepInvis(const int alpha)
 ```
 - sets the alpha of a weapon so it can be transparent (255 for no transparent, 0 for completely invisible)
 
 ```c++
-public void SetOverlay(const char[] strOverlay)
+ void SetOverlay(const char[] strOverlay)
 ```
 - puts an overlay on a player's screen
 
 ```c++
-public void TeleToSpawn(int team = 0)
+ void TeleToSpawn(int team = 0)
 ```
 - teleports a player to spawn, depending what team spawn.
 
 ```c++
-public void IncreaseHeadCount()
+ void IncreaseHeadCount()
 ```
 - if using demoman swords, increases the head count and applies the buff
 
 ```c++
-public void SpawnSmallHealthPack(int ownerteam=0)
+ void SpawnSmallHealthPack(int ownerteam=0)
 ```
 - spawns a health pack at a player's origin
 
 ```c++
-public void ForceTeamChange(const int team)
+ void ForceTeamChange(const int team)
 ```
 - forces a player to change to a different team
 
 ```c++
-public void ClimbWall(const int weapon, const float upwardvel, const float health, const bool attackdelay)
+ void ClimbWall(const int weapon, const float upwardvel, const float health, const bool attackdelay)
 ```
 - makes a player climb a wall as long the wall is 90 degrees (more or less).
 
 ```c++
-public void HelpPanelClass()
+ void HelpPanelClass()
 ```
 - sends a help panel to a player telling them about the class and their changes based on what class the player is
 
@@ -280,32 +280,32 @@ You can actually use `flWeighDown` or any others to control a completely differe
 Or even better, make your own if necessary.
 ### Methods
 ```c++
-public BaseBoss(const int ind, bool uid = false)
+ BaseBoss(const int ind, bool uid = false)
 ```
-- constructor to make a player as an instance of BaseBoss, works the same as the constructor for BaseFighter see `public BaseFighter(const int ind, bool uid=false)` on how to use.
+- constructor to make a player as an instance of BaseBoss, works the same as the constructor for BaseFighter see ` BaseFighter(const int ind, bool uid=false)` on how to use.
 
 ```c++
-public void ConvertToBoss()
+ void ConvertToBoss()
 ```
 - this method sets the bIsBoss property depending what bSetOnSpawn is set to, sets flRAGE to 0.0 and calls _MakePlayerBoss. It's better to use MakeBossAndSwitch.
 
 ```c++
-public void GiveRage(const int damage)
+ void GiveRage(const int damage)
 ```
 - generic health based calculated method to give rage to the boss, the formula works as `( damage/sqrt(currentHealth)*4.0 )`. If necessary, you can make your own for your custom bosses
 
 ```c++
-public void MakeBossAndSwitch(const int type, bool callEvent)
+ void MakeBossAndSwitch(const int type, bool callEvent)
 ```
 - This function sets bSetOnSpawn to true, sets the boss type based on what `type` is, calls `ConvertToBoss()`, and forces the player to be team switched to BLU. Use this method over `ConvertToBoss()`. New in 1.3.0 Beta - callEvent let's you control if you want MakeBossAndSwitch to call the OnBossSelected event.
 
 ```c++
-public void DoGenericStun(const float rageDist)
+ void DoGenericStun(const float rageDist)
 ```
 - generic rage stun that's commonly used by many VSH/FF2 bosses but as a function. TODO: add modifiable stun time as argument. `rageDist` specifies the max distance radius, anyone (players, buildings) within the radius will be stunned.
 
 ```c++
-public void RemoveAllItems()
+ void RemoveAllItems()
 ```
 - removes ALL (cosmetics and weapons, etc) items from the boss' person. Removes weapons and their associated cosmetics, Demoman shield cosmetic, wearable cosmetics, and MvM powerup canteens.
 
@@ -414,51 +414,51 @@ BaseBoss hNextBoss
 
 ### Methods
 ```c++
-public BaseBoss GetRandomBoss(const bool balive)
+ BaseBoss GetRandomBoss(const bool balive)
 ```
 - gets a random boss and allows you to get a living or dead boss
 
 ```c++
-public BaseBoss GetBossByType(const bool balive, const int type)
+ BaseBoss GetBossByType(const bool balive, const int type)
 ```
 - this is the same as `GetRandomBoss` but it allows you to also get a random boss by type.
 
 ```c++
-public void CheckArena(const bool type)
+ void CheckArena(const bool type)
 ```
 - presets the Arena control point enable time.
 
 ```c++
-public BaseBoss FindNextBoss()
+ BaseBoss FindNextBoss()
 ```
 - gets the player that will become the next boss via queue points.
 
 ```c++
-public int CountMinions(const bool balive)
+ int CountMinions(const bool balive)
 ```
 - counts all players that have bIsMinion set to true and allows you to count living or dead.
 
 ```c++
-public int CountBosses(const bool balive)
+ int CountBosses(const bool balive)
 ```
 - same as CountMinions but for bosses, you check if you want to count only living bosses.
 
 ```c++
-public int GetTotalBossHealth()
+ int GetTotalBossHealth()
 ```
 - returns the total current boss health of each individual boss.
 
 ```c++
-public void SearchForItemPacks()
+ void SearchForItemPacks()
 ```
 - scans the map for ammo and health packs to replace and if there's none, it'll spawn health and ammo packs in the player spawn.
 
 ```c++
-public void UpdateBossHealth()
+ void UpdateBossHealth()
 ```
 - self explanatory, gets the total boss health and does a percentage calculation between 0 and 255 and sets the healthbar based on that.
 
 ```c++
-public void GetBossType()
+ void GetBossType()
 ```
 - sets the next boss type for the new round. This is only called in `RoundStart` event
