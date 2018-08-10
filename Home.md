@@ -1,6 +1,6 @@
 Welcome to the Vs-Saxton-Hale-2 wiki!
 
-[Creating or Adding Bosses internally to VSH2](https://github.com/Starblaster64/Vs-Saxton-Hale-2/wiki/Creating-or-Adding-Bosses)
+[Creating or Adding Bosses internally to VSH2](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/Creating-or-Adding-Bosses-(Internal-VSH2))
 
 [VSH2 API Reference](https://github.com/Starblaster64/Vs-Saxton-Hale-2/wiki/VSH-2-API-Reference)
 
