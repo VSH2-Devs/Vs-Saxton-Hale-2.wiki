@@ -171,6 +171,13 @@ public native int GetAmmoTable(const int wepslot);
 public native void SetAmmoTable(const int wepslot, const int amount);
 public native int GetClipTable(const int wepslot);
 public native void SetClipTable(const int wepslot, const int amount);
+
+public native int GetHealTarget();
+public native bool IsNearDispenser();
+public native bool IsInRange(const int target, const float dist, bool pTrace=false);
+public native void RemoveBack(int[] indices, const int len);
+public native int FindBack(int[] indices, const int len);
+public native int ShootRocket(bool bCrit=false, float vPosition[3], float vAngles[3], const float flSpeed, const float dmg, const char[] model, bool arc=false);
 	
 // Boss Oriented natives
 public native void ConvertToBoss();
