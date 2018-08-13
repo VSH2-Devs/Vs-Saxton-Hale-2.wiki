@@ -14,12 +14,13 @@ Creating a subplugin for VSH2, whether it's a boss or some other type of subplug
 ```
 For subplugins to work properly, you cannot use `OnPluginStart` but you must use `OnAllPluginsLoaded`, this is so we can make sure that VSH2 itself has already been loaded. It's also important that 
 ```c
+int g_iSubpluginID;
 public void OnAllPluginsLoaded()
 {
-	VSH2_RegisterPlugin("my_boss_name");
+	g_iSubpluginID = VSH2_RegisterPlugin("my_boss_name");
 }
 ```
-Inside `OnAllPluginsLoaded`, if you are creating specifically a boss subplugin, you must register it using `VSH2_RegisterPlugin`, otherwise you still need to load VSH2 Hooks for the subplugin which is coming up next.
+Inside `OnAllPluginsLoaded`, if you are creating specifically a boss subplugin, you must register it using `VSH2_RegisterPlugin`, otherwise you still need to load VSH2 Hooks for the subplugin which is coming up next. Note that we have a global `g_iSubpluginID`, this is because `VSH2_RegisterPlugin` returns the runtime ID that is assigned to the subplugin!
 
 ## Hooking Functions to the Subplugin
 The important infrastructure to making your subplugin work, whether it's a boss or not, is you need to hook specific forwards for use. This method is exactly the same as hooking SDKHooks functions.
