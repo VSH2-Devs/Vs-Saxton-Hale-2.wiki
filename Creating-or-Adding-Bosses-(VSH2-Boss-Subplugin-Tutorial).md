@@ -108,6 +108,12 @@ In the above example, we use `VSH2_HookEx` to make sure that the hook was succes
 ## VSH2Player Methodmap
 Like I said in the beginning, not all of the internal VSH2 API is exposed through natives. Have a look at the [vsh2.inc](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/blob/develop/addons/sourcemod/scripting/include/vsh2.inc) to have a complete look at the VSH2 External API.
 
+```java
+public native VSH2Player(const int index, bool userid=false);
+property int userid
+property int index
+```
+
 ### VSH2Player.GetProperty & VSH2Player.SetProperty
 Very important are the property getters and setters, these two methods are obviously used to obtain internal data information concerning a fighter or a Boss. Here's a list of the exposed properties that can be used and/or modified from your boss subplugins! **NOTICE**: `GetProperty` returns data of `any` type. Using `GetProperty` on the `float` properties will require that you cast the value to a float variable before using the data! 
 
