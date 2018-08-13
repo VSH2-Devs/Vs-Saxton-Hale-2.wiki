@@ -87,22 +87,19 @@ We look at `VSH2HookCB` for the typeset that `OnBossThink` uses:
 So to use `OnBossThink`, we need to implement a function that follows the typeset function signature for `OnBossThink`.
 
 ```c
+int g_iSubpluginID;
 public void PlagueDoc_OnBossThink(const VSH2Player boss)
 {
 	int client = boss.index;
-	if( !IsPlayerAlive(client) or !IsPlagueDoctor(boss) )
+	if( !IsPlayerAlive(client) or boss.GetProperty("iBossType") != g_iSubpluginID )
 		return;
-	
-	CPlague player = ToCPlague(boss);
-	int buttons = GetClientButtons(client);
-	//float currtime = GetGameTime();
-	int flags = GetEntityFlags(client);
+	// execute our boss' think code here!
 }
 public void OnAllPluginsLoaded()
 {
-	VSH2_RegisterPlugin("my_boss_name_here");
+	g_iSubpluginID = VSH2_RegisterPlugin("my_boss_name_here");
 	if (!VSH2_HookEx(OnBossThink, MyBoss_OnBossThink))
 		LogError("Error loading OnBossThink forwards for MyBoss subplugin.");
 }
 ```
-In the above example, we use `VSH2_HookEx` to make sure that the hook was successful; you could simply use `VSH2_Hook` but it's nice to be safe at times! 
+In the above example, we use `VSH2_HookEx` to make sure that the hook was successful; you could simply use `VSH2_Hook` but it's nice to be safe at times! As you can see in the above example, we created our boss think forward function and hooked it to `OnBossThink`, now every time the boss think function runs, our think function will be called!
