@@ -112,6 +112,9 @@ Like I said in the beginning, not all of the internal VSH2 API is exposed throug
 public native VSH2Player(const int index, bool userid=false);
 property int userid
 property int index
+
+public native any GetProperty(const char prop_name[64]);
+public native void SetProperty(const char prop_name[64], any value);
 ```
 
 ### VSH2Player.GetProperty & VSH2Player.SetProperty
