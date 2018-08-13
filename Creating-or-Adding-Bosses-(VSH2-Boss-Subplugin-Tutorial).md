@@ -104,3 +104,69 @@ public void OnAllPluginsLoaded()
 }
 ```
 In the above example, we use `VSH2_HookEx` to make sure that the hook was successful; you could simply use `VSH2_Hook` but it's nice to be safe at times! As you can see in the above example, we created our boss think forward function and hooked it to `OnBossThink`, now every time the boss think function runs, our think function will be called!
+
+## VSH2Player Methodmap
+Like I said in the beginning, not all of the internal VSH2 API is exposed through natives. Have a look at the [vsh2.inc](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/blob/develop/addons/sourcemod/scripting/include/vsh2.inc) to have a complete look at the VSH2 External API.
+
+### VSH2Player.GetProperty & VSH2Player.SetProperty
+Very important are the property getters and setters, these two methods are obviously used to obtain internal data information concerning a fighter or a Boss. Here's a list of the exposed properties that can be used and/or modified from your boss subplugins! **NOTICE**: `GetProperty` returns data of `any` type. Using `GetProperty` on the `float` properties will require that you cast the value to a float variable before using the data! 
+
+```python
+// Player/Minion Oriented Properties.
+property int iQueue
+property int iPresetType
+property int iLives
+property int iState
+property int iDamage
+property int iAirDamage
+property int iSongPick
+property int iOwnerBoss	// this is a userid
+property int iUberTarget	// this is a userid
+property int bGlow		// use like a bool
+property bool bIsMinion
+property bool bInJump
+property float flGlowtime
+property float flLastHit
+property float flLastShot
+
+// Boss Oriented Properties.
+property int iHealth
+property int iMaxHealth
+property int iType
+property int iClimbs
+property int iStabbed
+property int iMarketted
+property int iDifficulty
+property bool bUsedUltimate	// Not an overwatch reference lol; purpose is for a use-once ability but you can reset it
+property float flSpeed	// if your boss needs a set amount of speed, use this obviously
+property float flCharge
+property float flRAGE
+property float flKillSpree
+property float flWeighDown
+```
+### Exposed Methods
+```java
+// Player/Minion oriented natives.
+public native void ConvertToMinion(const float spawntime);
+public native int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att);
+public native int GetWeaponSlotIndex(const int slot);
+public native void SetWepInvis(const int alpha);
+public native void SetOverlay(const char[] strOverlay);
+public native void TeleToSpawn(int team=0);
+public native void IncreaseHeadCount();
+public native void SpawnSmallHealthPack(int ownerteam=0);
+public native void ForceTeamChange(const int team);
+public native void ClimbWall(const int weapon, const float upwardVel, const float health, const bool attackdelay);
+public native void HelpPanelClass();
+public native int GetAmmoTable(const int wepslot);
+public native void SetAmmoTable(const int wepslot, const int amount);
+public native int GetClipTable(const int wepslot);
+public native void SetClipTable(const int wepslot, const int amount);
+	
+// Boss Oriented natives
+public native void ConvertToBoss();
+public native void GiveRage(const int damage);
+public native void MakeBossAndSwitch(const int type, const bool callEvent);
+public native void DoGenericStun(const float rageDist);
+public native void RemoveAllItems();
+```
