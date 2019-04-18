@@ -89,7 +89,7 @@ So to use `OnBossThink`, we need to implement a function that follows the typese
 
 ```c
 int g_iSubpluginID;
-public void PlagueDoc_OnBossThink(const VSH2Player boss)
+public void MyBoss_OnBossThink(const VSH2Player boss)
 {
 	int client = boss.index;
 	if( !IsPlayerAlive(client) or boss.GetProperty("iBossType") != g_iSubpluginID )
