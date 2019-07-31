@@ -89,7 +89,7 @@ bool bNearDispenser
 ```c++
 bool bIsMinion
 ```
-- get/set if a player is a minion to a boss (use in conjunction with iOwnerBoss so you can identify what boss made this player into a minion).
+- get/set if a player is a minion to a boss (use in conjunction with `iOwnerBoss` so you can identify what boss made this player into a minion).
 
 ```c++
 bool bInJump
@@ -104,7 +104,7 @@ bool bNoMusic
 ```c++
 float flGlowtime
 ```
-- get/set the time when a player is glowing or not (use in conjunction with bGlow)
+- get/set the time when a player is glowing or not (use in conjunction with `bGlow`)
 
 ```c++
 float flLastHit
@@ -120,12 +120,12 @@ float flLastShot
 ```c++
 BaseFighter(const int ind, bool uid=false)
 ```
-- constructor for BaseFighter, gives you the option to make an instance using a player's entity index or, if uid is set to true, a player's userid.
+- constructor for `BaseFighter`, gives you the option to make an instance using a player's entity index or, if uid is set to true, a player's userid.
 
 ```c++
 void ConvertToMinion(const float time)
 ```
-- converts a player to a minion, automatically sets bIsMinion to true
+- converts a player to a minion, automatically sets `bIsMinion` to true
 
 ```c++
 int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att)
@@ -197,7 +197,7 @@ int getAmmotable(const int wepslot)
 ```
 - sends a help panel to a player telling them about the class and their changes based on what class the player is
 
-## methodmap BaseBoss - derives from BaseFigher, this is the methodmap all bosses build from
+## methodmap BaseBoss - derives from `BaseFigher`, this is the methodmap all bosses (must) inherit from
 ### Properties
 ```c++
 int iHealth
@@ -222,7 +222,7 @@ int iClimbs
 ```c++
 int iStabbed
 ```
-- get/set the amount of times the individual boss has been stabbed
+- get/set the amount of times the individual boss has been backstabbed
 
 ```c++
 int iMarketted
@@ -267,7 +267,7 @@ float flRAGE
 ```c++
 float flKillSpree
 ```
-- this is for getting when a boss has killed a certain amount of people under flKillingSpree's time. Look in bosses/hale.sp to see what I mean.
+- this is for getting when a boss has killed a certain amount of people under `flKillingSpree`'s time. Look in `bosses/hale.sp` to understand what this means.
 
 ```c++
 float flWeighDown
@@ -282,12 +282,12 @@ Or even better, make your own if necessary.
 ```c++
  BaseBoss(const int ind, bool uid = false)
 ```
-- constructor to make a player as an instance of BaseBoss, works the same as the constructor for BaseFighter see ` BaseFighter(const int ind, bool uid=false)` on how to use.
+- constructor to make a player as an instance of `BaseBoss`, works the same as the constructor for `BaseFighter` see ` BaseFighter(const int ind, bool uid=false)` on how to use.
 
 ```c++
  void ConvertToBoss()
 ```
-- this method sets the bIsBoss property depending what bSetOnSpawn is set to, sets flRAGE to 0.0 and calls _MakePlayerBoss. It's better to use MakeBossAndSwitch.
+- this method sets the `bIsBoss` property depending what `bSetOnSpawn` is set to, sets `flRAGE` to 0.0 and calls `_MakePlayerBoss`. It's preferred to use `MakeBossAndSwitch` over this method.
 
 ```c++
  void GiveRage(const int damage)
@@ -297,7 +297,7 @@ Or even better, make your own if necessary.
 ```c++
  void MakeBossAndSwitch(const int type, bool callEvent)
 ```
-- This function sets bSetOnSpawn to true, sets the boss type based on what `type` is, calls `ConvertToBoss()`, and forces the player to be team switched to BLU. Use this method over `ConvertToBoss()`. New in 1.3.0 Beta - callEvent let's you control if you want MakeBossAndSwitch to call the OnBossSelected event.
+- This function sets `bSetOnSpawn` to true, sets the boss type based on what `type` is, calls `ConvertToBoss()`, and forces the player to be team switched to BLU. Use this method over `ConvertToBoss()`. New in 1.3.0 Beta - `callEvent` let's you control if you want `MakeBossAndSwitch` to call the `OnBossSelected` event.
 
 ```c++
  void DoGenericStun(const float rageDist)
@@ -307,7 +307,7 @@ Or even better, make your own if necessary.
 ```c++
  void RemoveAllItems()
 ```
-- removes ALL (cosmetics and weapons, etc) items from the boss' person. Removes weapons and their associated cosmetics, Demoman shield cosmetic, wearable cosmetics, and MvM powerup canteens.
+- removes **ALL** (cosmetics and weapons, etc) items from the boss' person. Removes weapons and their associated cosmetics, Demoman shield cosmetic, wearable cosmetics, and MvM powerup canteens.
 
 # Gamemode Manager API (modules/gamemode.sp)
 ## methodmap VSHGameMode - controls the VSH mod and functionality
@@ -330,12 +330,12 @@ enum /* VSH2 Round States */
 ```c++
 int iSpecial
 ```
-- get/set the predetermined boss type to be used when a player becomes a boss (this is overrode if the player set their boss OR if the admin used the set special commands to forcefully change it. If iSpecial is -1, then it'll pick a random boss between 0 and MAXBOSS define)
+- get/set the predetermined boss type to be used when a player becomes a boss (this is overrode if the player set their boss OR if the admin used the set special commands to forcefully change it. If `iSpecial` is -1, then it'll pick a random boss between 0 and `MAXBOSS` define)
 
 ```c++
 int iPlaying
 ```
-- gets the amount of LIVING, non-Boss players
+- gets the amount of LIVING, non-Boss players. Note, this property WILL count minions!
 
 ```c++
 int iHealthBar
@@ -350,7 +350,7 @@ int iHealthBarState
 ```c++
 int iHealthBarPercent
 ```
-- get/set the percentage byte of the health bar from 0 to 255, setting the health bar automatically clamps the value between 0 and 255 so you can set it with unsafe numbers if you want.
+- get/set the percentage byte of the health bar from 0 to 255, setting the health bar automatically clamps the value between 0 and 255 so you can set it with unsafe numbers if you care.
 
 ```c++
 int iTotalMaxHealth
@@ -410,7 +410,7 @@ float flMusicTime
 ```c++
 BaseBoss hNextBoss
 ```
-- get/set the handle of a BaseBoss instance to be the next chosen boss player (ALWAYS CHECK IF THIS IS 0): NOTE: THIS IS NOT A REAL HANDLE TYPE.
+- get/set the handle of a `BaseBoss` instance to be the next chosen boss player (**ALWAYS CHECK IF THIS IS 0**). **THIS IS NOT A HANDLE TYPE**.
 
 ### Methods
 ```c++
@@ -436,12 +436,12 @@ BaseBoss hNextBoss
 ```c++
  int CountMinions(const bool balive)
 ```
-- counts all players that have bIsMinion set to true and allows you to count living or dead.
+- counts all players that have `bIsMinion` set to true and allows you to count living or dead.
 
 ```c++
  int CountBosses(const bool balive)
 ```
-- same as CountMinions but for bosses, you check if you want to count only living bosses.
+- same as `CountMinions` but for bosses, you check if you want to count only living bosses.
 
 ```c++
  int GetTotalBossHealth()
