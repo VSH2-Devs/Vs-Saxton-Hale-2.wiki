@@ -4,7 +4,7 @@ Usually, VSH2 handles boss health calculations as well as the health calculation
 ## Boss Health Formula
 Boss' health formula is as follows...
 
-`round( ( (a+b) * (b-c) )^d)+x ) / y`
+`round( [ ([(a+b) * (b-c)]^d) + x ] / y )`
 
 This formula is better represented by the stock function `CalcBossHealth`
 
@@ -31,27 +31,22 @@ Here's how the health messaging works...
 	int i;
 	BaseBoss base;
 	int len = bosses.Length;
-	for (i=0 ; i<len ; ++i) { //for (i=0 ; i<34 ; ++i) {
+	for( i=0; i<len; ++i ) {
 		base = bosses.Get(i);
-		if ( base == view_as< BaseBoss >(0) )
+		if( base == view_as< BaseBoss >(0) )
 			continue;
-		switch ( base.iType ) {
+		
+		/// defined in base.sp
+		char name[MAX_BOSS_NAME_SIZE];
+		base.GetName(name);
+		switch( base.iBossType ) {
 			case -1: {}
-			case Hale:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become Saxton Hale with %i Health", gameMessage, base.index, base.iHealth);
-			case Vagineer:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become the Vagineer with %i Health", gameMessage, base.index, base.iHealth);
-			case CBS:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become the Christian Brutal Sniper with %i Health", gameMessage, base.index, base.iHealth);
-			case HHHjr:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become The Horseless Headless Horsemann Jr. with %i Health", gameMessage, base.index, base.iHealth);
-			case Bunny:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become The Easter Bunny with %i Health", gameMessage, base.index, base.iHealth);
-			case PlagueDoc:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become The Plague Doctor with %i Health", gameMessage, base.index, base.iHealth);
-			case CapnKinky:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become Captain Kinky with %i Health", gameMessage, base.index, base.iHealth);
-			case Trolldier:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become The Trolldier with %i Health", gameMessage, base.index, base.iHealth);
+			case Hale, Vagineer, CBS, HHHjr, Bunny:
+				Format(gameMessage, MAXMESSAGE, "%s\n%N has become %s with %i Health", gameMessage, base.index, name, base.iHealth);
+			
+			/// Moving to default, otherwise sub-plugin bosses would always be at the top of the message. A bit picky but seems necessary
+			default: Call_OnMessageIntro(base, gameMessage);
 		}
-	}
-	SetHudTextParams(-1.0, 0.2, 10.0, 255, 255, 255, 255);
-	for (i=MaxClients ; i ; --i) {
-		if ( IsValidClient(i) )
-			ShowHudText(i, -1, "%s", gameMessage);
-			//PrintCenterTextAll(gameMessage);
 	}
 ```
 
@@ -65,40 +60,30 @@ thus, we'd modify the above code like so...
 	int i;
 	BaseBoss base;
 	int len = bosses.Length;
-	for (i=0 ; i<len ; ++i) { //for (i=0 ; i<34 ; ++i) {
+	for( i=0; i<len; ++i ) {
 		base = bosses.Get(i);
-		if ( base == view_as< BaseBoss >(0) )
+		if( base == view_as< BaseBoss >(0) )
 			continue;
-		switch ( base.iType ) {
+		
+		/// defined in base.sp
+		char name[MAX_BOSS_NAME_SIZE];
+		base.GetName(name);
+		switch( base.iBossType ) {
 			case -1: {}
+			case Hale, Vagineer, CBS, HHHjr, Bunny:
+				Format(gameMessage, MAXMESSAGE, "%s\n%N has become %s with %i Health", gameMessage, base.index, name, base.iHealth);
 			case CustomBoss: {
 				base.iMaxHealth = 0;
 				for( int n=MaxClients ; n ; n-- ) {
-					if( !IsClientValid(n) ) // defined in vsh2.sp
-						continue;
-					// don't copy boss health or self!
-					// check for minions possibly?
-					else if( !IsPlayerAlive(n) or IsClientObserver(n) or BaseBoss(n).bIsBoss )
+					if( !IsClientValid(n) || !IsPlayerAlive(n) || IsClientObserver(n) || BaseBoss(n).bIsBoss )
 						continue;
 					base.iMaxHealth += GetEntProp(n, Prop_Data, "m_iMaxHealth");
 				}
-				// set boss health to new calculation!
+				/// set boss health to new calculation!
 				base.iHealth = base.iMaxHealth;
-				Format(gameMessage, MAXMESSAGE, "%s\n%N has become Custom Boss with %i Health", gameMessage, base.index, base.iHealth);
+				Format(gameMessage, MAXMESSAGE, "%s\n%N has become %s with %i Health", gameMessage, base.index, name, base.iHealth);
 			}
-			case Hale:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become Saxton Hale with %i Health", gameMessage, base.index, base.iHealth);
-			case Vagineer:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become the Vagineer with %i Health", gameMessage, base.index, base.iHealth);
-			case CBS:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become the Christian Brutal Sniper with %i Health", gameMessage, base.index, base.iHealth);
-			case HHHjr:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become The Horseless Headless Horsemann Jr. with %i Health", gameMessage, base.index, base.iHealth);
-			case Bunny:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become The Easter Bunny with %i Health", gameMessage, base.index, base.iHealth);
-			case PlagueDoc:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become The Plague Doctor with %i Health", gameMessage, base.index, base.iHealth);
-			case CapnKinky:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become Captain Kinky with %i Health", gameMessage, base.index, base.iHealth);
-			case Trolldier:	Format(gameMessage, MAXMESSAGE, "%s\n%N has become The Trolldier with %i Health", gameMessage, base.index, base.iHealth);
+			default: Call_OnMessageIntro(base, gameMessage);
 		}
-	}
-	SetHudTextParams(-1.0, 0.2, 10.0, 255, 255, 255, 255);
-	for (i=MaxClients ; i ; --i) {
-		if ( IsValidClient(i) )
-			ShowHudText(i, -1, "%s", gameMessage);
 	}
 ```
