@@ -92,9 +92,9 @@ int g_iSubpluginID;
 public void MyBoss_OnBossThink(const VSH2Player boss)
 {
 	int client = boss.index;
-	if( !IsPlayerAlive(client) or boss.GetProperty("iBossType") != g_iSubpluginID )
+	if( !IsPlayerAlive(client) || boss.GetPropInt("iBossType") != g_iSubpluginID )
 		return;
-	// execute our boss' think code here!
+	/// execute our boss' think code here!
 }
 public void OnAllPluginsLoaded()
 {
@@ -113,15 +113,22 @@ public native VSH2Player(const int index, bool userid=false);
 property int userid
 property int index
 
-public native any GetProperty(const char prop_name[64]);
-public native void SetProperty(const char prop_name[64], any value);
+public native int GetPropInt(const char prop_name[64]);
+public native float GetPropFloat(const char prop_name[64]);
+public native any GetPropAny(const char prop_name[64]);
+
+public native bool SetPropInt(const char prop_name[64], int value);
+public native bool SetPropFloat(const char prop_name[64], float value);
+public native bool SetPropAny(const char prop_name[64], any value);
 ```
 
-### VSH2Player.GetProperty & VSH2Player.SetProperty
-Very important are the property getters and setters, these two methods are obviously used to obtain internal data information concerning a fighter or a Boss. Here's a list of the exposed properties that can be used and/or modified from your boss subplugins! **NOTICE**: `GetProperty` returns data of `any` type. Using `GetProperty` on the `float` properties will require that you cast the value to a float variable before using the data! 
+### VSH2Player::GetPropX & VSH2Player::SetPropX
+Very important are the property getters and setters, these two methods are obviously used to obtain internal data information concerning a fighter or a Boss. Here's a list of the exposed properties that can be used and/or modified from your boss subplugins!
 
-```python
-// Player/Minion Oriented Properties.
+If needed, [you can manually look at the include file](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/blob/develop/addons/sourcemod/scripting/include/vsh2.inc).
+
+```java
+/// Player/Minion Oriented Properties.
 property int iQueue
 property int iPresetType
 property int iLives
@@ -129,25 +136,26 @@ property int iState
 property int iDamage
 property int iAirDamage
 property int iSongPick
-property int iOwnerBoss	// this is a userid
-property int iUberTarget	// this is a userid
-property int bGlow		// use like a bool
+property int iOwnerBoss	/// this is a userid
+property int iUberTarget	/// this is a userid
+property int bGlow		/// use like a bool
 property bool bIsMinion
 property bool bInJump
 property float flGlowtime
 property float flLastHit
 property float flLastShot
 
-// Boss Oriented Properties.
+/// Boss Oriented Properties.
 property int iHealth
 property int iMaxHealth
-property int iType
+property int iBossType
 property int iClimbs
 property int iStabbed
 property int iMarketted
 property int iDifficulty
-property bool bUsedUltimate	// Not an overwatch reference lol; purpose is for a use-once ability but you can reset it
-property float flSpeed	// if your boss needs a set amount of speed, use this obviously
+property bool bUsedUltimate	/// Not an overwatch reference lol; purpose is for a use-once ability but you can reset it
+property bool bSuperCharge   /// purpose is for super-duper jump, can be repurposed.
+property float flSpeed	/// if your boss needs a set amount of speed, use this obviously
 property float flCharge
 property float flRAGE
 property float flKillSpree
@@ -155,7 +163,7 @@ property float flWeighDown
 ```
 ### Exposed Methods
 ```java
-// Player/Minion oriented natives.
+/// Player/Minion oriented natives.
 public native void ConvertToMinion(const float spawntime);
 public native int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att);
 public native int GetWeaponSlotIndex(const int slot);
@@ -179,10 +187,14 @@ public native void RemoveBack(int[] indices, const int len);
 public native int FindBack(int[] indices, const int len);
 public native int ShootRocket(bool bCrit=false, float vPosition[3], float vAngles[3], const float flSpeed, const float dmg, const char[] model, bool arc=false);
 	
-// Boss Oriented natives
+/// Boss Oriented natives
 public native void ConvertToBoss();
 public native void GiveRage(const int damage);
 public native void MakeBossAndSwitch(const int type, const bool callEvent);
 public native void DoGenericStun(const float rageDist);
 public native void RemoveAllItems();
+
+/// MAX_BOSS_NAME_SIZE == 64
+public native bool GetName(const char buffer[MAX_BOSS_NAME_SIZE]);
+public native bool SetName(const char name[MAX_BOSS_NAME_SIZE]);
 ```
