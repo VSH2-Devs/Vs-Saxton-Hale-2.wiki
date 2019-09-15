@@ -195,7 +195,37 @@ int getAmmotable(const int wepslot)
 ```c++
  void HelpPanelClass()
 ```
-- sends a help panel to a player telling them about the class and their changes based on what class the player is
+- sends a help panel to a player telling them about the class and their changes based on what class the player is.
+
+```c++
+ int GetHealTarget()
+```
+- gets the player index of the current healing target.
+
+```c++
+ bool IsNearDispenser()
+```
+- checks if the player is being healed/supplied by a dispenser.
+
+```c++
+bool IsInRange(const int target, const float dist, bool pTrace=false)
+```
+- checks if the player is in range of a specific entity, `pTrace` being false means ignoring objects between the entities.
+
+```c++
+void RemoveBack(int[] indices, const int len)
+```
+- Removes a set/array of cosmetic-based items from the player (like mantreads for instance).
+
+```c++
+int FindBack(int[] indices, const int len)
+```
+- finds an item within a set/array of cosmetic-based items from the player (like mantreads for instance).
+
+```c++
+int ShootRocket(bool bCrit=false, float vPosition[3], float vAngles[3], const float flSpeed, const float dmg, const char[] model, bool arc=false)
+```
+- shoots a rocket-like, arc-able projectile from the player.
 
 ## methodmap BaseBoss - derives from `BaseFigher`, this is the methodmap all bosses (must) inherit from
 ### Properties
@@ -248,6 +278,11 @@ bool bSetOnSpawn
 bool bUsedUltimate
 ```
 - get/set if a boss used a rare ability, primarily used for abilities like rage that are only useable once but of course, you can always reset it.
+
+```c++
+bool bSuperCharge
+```
+- get/set if a boss can do a super-duper jump, can be repurposed for other abilities just like `bUsedUltimate`.
 
 ```c++
 float flSpeed
@@ -308,6 +343,16 @@ Or even better, make your own if necessary.
  void RemoveAllItems()
 ```
 - removes **ALL** (cosmetics and weapons, etc) items from the boss' person. Removes weapons and their associated cosmetics, Demoman shield cosmetic, wearable cosmetics, and MvM powerup canteens.
+
+```c++
+bool GetName(char buffer[MAX_BOSS_NAME_SIZE])
+```
+- Gets the set name of the boss, `MAX_BOSS_NAME_SIZE` is 64 bytes large.
+
+```c++
+bool SetName(char name[MAX_BOSS_NAME_SIZE])
+```
+- Sets the name of the boss, `MAX_BOSS_NAME_SIZE` is 64 bytes large.
 
 # Gamemode Manager API (modules/gamemode.sp)
 ## methodmap VSHGameMode - controls the VSH mod and functionality
@@ -461,4 +506,19 @@ BaseBoss hNextBoss
 ```c++
  void GetBossType()
 ```
-- sets the next boss type for the new round. This is only called in `RoundStart` event
+- sets the next boss type for the new round. This is only called in `RoundStart` event.
+
+```c++
+bool IsVSHMap()
+```
+- checks if the map is a valid VSH map.
+
+```c++
+void CheckDoors()
+```
+- checks the saxton hale config whether the map must force its doors to be open.
+
+```c++
+void CheckTeleToSpawn()
+```
+- checks if the map requires that bosses be teleported to spawn if they hit a `trigger_hurt`.
