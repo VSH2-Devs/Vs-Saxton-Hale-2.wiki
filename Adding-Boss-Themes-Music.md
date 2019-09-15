@@ -28,11 +28,11 @@ For example's sake, we want CBS's theme song to play for 140 seconds, which is l
 ```c++
 public void ManageMusic(char song[FULLPATH], float &time)
 {
-	// UNFORTUNATELY, we have to get a random boss so we can set our music, tragic I know...
-	// Remember that you can get a random boss filtered by type as well!
-	BaseBoss currBoss = gamemode.GetRandomBoss(false);
+	/// UNFORTUNATELY, we have to get a random boss so we can set our music, tragic I know...
+	/// Remember that you can get a random boss filtered by type as well!
+	BaseBoss currBoss = gamemode.GetRandomBoss(true);
 	if( currBoss ) {
-		switch (currBoss.iType) {
+		switch( currBoss.iBossType ) {
 			case -1: { song = ""; time = -1.0; }
 			case CBS: {
 				strcopy(song, sizeof(song), CBSTheme);
@@ -73,11 +73,11 @@ Activating multiple songs is also the same but since our example has an array av
 ```c++
 public void ManageMusic(char song[FULLPATH], float &time)
 {
-	// UNFORTUNATELY, we have to get a random boss so we can set our music, tragic I know...
-	// Remember that you can get a random boss filtered by type as well!
-	BaseBoss currBoss = gamemode.GetRandomBoss(false);
+	/// UNFORTUNATELY, we have to get a random boss so we can set our music, tragic I know...
+	/// Remember that you can get a random boss filtered by type as well!
+	BaseBoss currBoss = gamemode.GetRandomBoss(true);
 	if( currBoss ) {
-		switch (currBoss.iType) {
+		switch( currBoss.iBossType ) {
 			case -1: { song = ""; time = -1.0; }
 			case MyBoss: {
 				int pick;
