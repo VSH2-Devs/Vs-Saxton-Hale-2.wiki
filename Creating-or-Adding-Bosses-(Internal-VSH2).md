@@ -50,7 +50,7 @@ public void AddMyBossToMenu ( Menu menu )
 	menu.AddItem("x", "My Boss");
 }
 ```
-PLEASE REMEMBER TO SET THE 'x' TO YOUR BOSS' BOSS ID OR ELSE IT WON'T WORK.
+PLEASE REMEMBER TO SET THE 'x' TO YOUR BOSS' BOSS ID OR ELSE THE MENU SELECTION WON'T WORK RIGHT.
 
 # Adding functionality to your Boss
 Assuming you've finished up your boss methodmap and source file, then we're ready to make the plugin use our new boss!
@@ -58,11 +58,11 @@ Assuming you've finished up your boss methodmap and source file, then we're read
 The 1st step, as mentioned in the intro, is to include our boss source file in bosses.sp so that it'll compile into the overall plugin.
 Example.
 ```c++
-#include "modules/base.sp"	/* DO NOT DELETE/MODIFY THIS LINE */
+#include "modules/base.sp"	/** DO NOT DELETE/MODIFY THIS LINE */
 #include "modules/forwards.sp"
 #include "modules/gamemode.sp"
 VSHGameMode gamemode;
-/* VSHGameMode Singleton that controls the game state of the mod
+/** VSHGameMode Singleton that controls the game state of the mod
 Had to place it here because methodmaps can't be forward declared (yet) and neither can methodmap properties
 */
 
@@ -72,7 +72,7 @@ Had to place it here because methodmaps can't be forward declared (yet) and neit
 #include "modules/bosses/hhh.sp"
 #include "modules/bosses/bunny.sp"
 #include "modules/bosses/plague.sp"
-#include "modules/bosses/myboss.sp"  //add to the end of the file for the sake of organization. Example
+#include "modules/bosses/myboss.sp"  /// add to the end of the file for the sake of organization. Example
 ```
 
 Our last step and most busy one of all is adding the boss functionality.
@@ -86,9 +86,9 @@ enum { /* Bosses */	/* When you add custom Bosses, add to the anonymous enum as 
 	HHHjr = 3,
 	Bunny = 4,
 	PlagueDoc = 5,
-	MyBoss = 6,  // MyBoss has the Boss ID of 6
+	MyBoss = 6,  /// MyBoss has the Boss ID of 6
 };
-#define MAXBOSS		MyBoss + (g_hPluginsRegistered.Length)	// When adding new bosses, increase the MAXBOSS define for the newest boss id
+#define MAXBOSS		MyBoss + (g_hPluginsRegistered.Length)	/// When adding new bosses, increase the MAXBOSS define for the newest boss id
 ```
 
 The only thing left I can tell you is to add in your boss logic to each of the Manager Functions accordingly but I'll leave you with one last example of how to edit correctly.
@@ -96,7 +96,7 @@ The only thing left I can tell you is to add in your boss logic to each of the M
 ```c++
 public void ManageBossHelp(const BaseBoss base)
 {
-	switch ( base.iType ) {
+	switch ( base.iBossType ) {
 		case -1: {}
 		case Hale:		ToCHale(base).Help();
 		case Vagineer:		ToCVagineer(base).Help();
@@ -121,8 +121,4 @@ One example is the Boss Type forcing command that has many different command nam
 	RegAdminCmd("sm_ff2special", SetNextSpecial, ADMFLAG_GENERIC);
 	RegAdminCmd("sm_ff2_special", SetNextSpecial, ADMFLAG_GENERIC);
 ```
-I personally use hale_special but it is entirely up to you.
-
-The way the command works is that you use your chosen command name and the Boss ID. This basically forces the next boss player to become the boss type of mentioned boss ID.
-
-Example is that Vagineer's boss ID is 1; thus if we want the next player to forcefully become the Vagineer, we do "sm_hale_special 1". This allows you to trial and debug the boss without having the plugin apply it normally like the other default bosses. This assumes you didn't update the `MAXBOSS` define though.
+I personally use `hale_special` but it is entirely up to you.
