@@ -240,7 +240,7 @@ int iMaxHealth
 - get/set the maximum health of the boss (primarily used for damage and various calculations)
 
 ```c++
-int iType
+int iBossType
 ```
 - get/set the Boss type, it's extremely important to set the player's boss type when making them into a boss.
 
