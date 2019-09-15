@@ -443,6 +443,16 @@ bool bMedieval
 - get/set if Medieval Mode VSH2 is enabled.
 
 ```c++
+bool bDoors
+```
+- get/set if the map doors must be forced open.
+
+```c++
+bool bTeleToSpawn
+```
+- get/set if bosses should be teleported back to spawn when hitting a `trigger_hurt`.
+
+```c++
 float flHealthTime
 ```
 - get/set the last time a health check was performed.
