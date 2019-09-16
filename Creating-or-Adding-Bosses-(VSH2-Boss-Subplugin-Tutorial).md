@@ -61,6 +61,7 @@ enum { // VSH2 Function Hook Types
 	OnBossMenu,
 	OnPrepRedTeam,
 	OnPlayerHurt,
+	OnScoreTally,
 	OnRedPlayerThink
 };
 ```
