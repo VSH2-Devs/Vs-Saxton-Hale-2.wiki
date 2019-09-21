@@ -62,6 +62,30 @@ enum { // VSH2 Function Hook Types
 	OnPrepRedTeam,
 	OnPlayerHurt,
 	OnScoreTally,
+	OnItemOverride,
+	OnBossDealDamage_OnStomp,
+	OnBossDealDamage_OnHitDefBuff,
+	OnBossDealDamage_OnHitCritMmmph,
+	OnBossDealDamage_OnHitMedic,
+	OnBossDealDamage_OnHitDeadRinger,
+	OnBossDealDamage_OnHitCloakedSpy,
+	OnBossDealDamage_OnHitShield,
+	
+	OnBossTakeDamage_OnStabbed,
+	OnBossTakeDamage_OnTelefragged,
+	OnBossTakeDamage_OnSwordTaunt,
+	OnBossTakeDamage_OnHeavyShotgun,
+	OnBossTakeDamage_OnSniped,
+	OnBossTakeDamage_OnThirdDegreed,
+	OnBossTakeDamage_OnHitSword,
+	OnBossTakeDamage_OnHitFanOWar,
+	OnBossTakeDamage_OnHitCandyCane,
+	OnBossTakeDamage_OnMarketGardened,
+	OnBossTakeDamage_OnPowerJack,
+	OnBossTakeDamage_OnKatana,
+	OnBossTakeDamage_OnAmbassadorHeadshot,
+	OnBossTakeDamage_OnDiamondbackManmelterCrit,
+	OnBossTakeDamage_OnHolidayPunch,
 	OnRedPlayerThink
 };
 ```
@@ -174,7 +198,7 @@ public native void TeleToSpawn(int team=0);
 public native void IncreaseHeadCount();
 public native void SpawnSmallHealthPack(int ownerteam=0);
 public native void ForceTeamChange(const int team);
-public native void ClimbWall(const int weapon, const float upwardVel, const float health, const bool attackdelay);
+public native bool ClimbWall(const int weapon, const float upwardVel, const float health, const bool attackdelay);
 public native void HelpPanelClass();
 public native int GetAmmoTable(const int wepslot);
 public native void SetAmmoTable(const int wepslot, const int amount);
