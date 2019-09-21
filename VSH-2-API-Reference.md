@@ -536,4 +536,4 @@ void CheckTeleToSpawn()
 ```c++
 int GetBosses(BaseBoss[] bossarray, const bool balive)
 ```
-- gets bosses by filling in an array, can also filter by living bosses.
+- gets bosses by filling in a buffer and returns the amount of bosses filled into the buffer, can also filter by living bosses.
