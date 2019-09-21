@@ -532,3 +532,8 @@ void CheckDoors()
 void CheckTeleToSpawn()
 ```
 - checks if the map requires that bosses be teleported to spawn if they hit a `trigger_hurt`.
+
+```c++
+int GetBosses(BaseBoss[] bossarray, const bool balive)
+```
+- gets bosses by filling in an array, can also filter by living bosses.
