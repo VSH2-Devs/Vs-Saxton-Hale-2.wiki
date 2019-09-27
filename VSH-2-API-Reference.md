@@ -272,7 +272,7 @@ bool bIsBoss
 ```c++
 bool bSetOnSpawn
 ```
-- get/set if a player is set to be a boss when they spawn (this is used in conjunction with bIsBoss)
+- get/set if a player is set to be a boss when they spawn (this is used in conjunction with `bIsBoss`)
 
 ```c++
 bool bUsedUltimate
@@ -307,9 +307,7 @@ float flKillSpree
 ```c++
 float flWeighDown
 ```
-- get/set the charge for doing the weighdown ability (NOTE: This doesn't actually control the weighdown ability, it's just a separate charge factor to control the weighdown mechanic for bosses)
-
-ALSO NOTE: All the ability and charge properties do not have to be used for what they primarily control but they are aptly named so for the sake of clarity and organization.
+- get/set the charge for doing the weighdown ability.
 
 You can actually use `flWeighDown` or any others to control a completely different ability.
 Or even better, make your own if necessary.
