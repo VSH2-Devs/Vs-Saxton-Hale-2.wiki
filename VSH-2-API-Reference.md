@@ -82,11 +82,6 @@ int iShieldDmg
 - get/set the amount of damage done when not having a shield, this property is primarily to track demoman shield regeneration.
 
 ```c++
-bool bNearDispenser
-```
-- gets if a player is near a dispenser
-
-```c++
 bool bIsMinion
 ```
 - get/set if a player is a minion to a boss (use in conjunction with `iOwnerBoss` so you can identify what boss made this player into a minion).
