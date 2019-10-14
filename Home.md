@@ -2,7 +2,7 @@ Welcome to the Vs Saxton Hale 2 wiki!
 
 [Creating/Adding Bosses](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/Creating-or-Adding-Bosses-(VSH2-Boss-Subplugin-Tutorial))
 
-[VSH2 API Reference](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/VSH-2-API-Reference)
+[VSH2 API](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/VSH-2-API)
 
 VSH2's file and class structure as an image.
 
