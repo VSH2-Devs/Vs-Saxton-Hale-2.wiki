@@ -23,12 +23,12 @@ public void AddCBSToDownloads()
 ```
 ## Activating the Music
 Alright, our files are in place and we've defined our song, how do we get it to play? In a file called `handler.sp`, there's a function called `ManageMusic` which plays periodically.
-`ManageMusic` gives us two useful variables: `char song[FULLPATH]` which let's us copy our song's file name so that the VSH plugin internals will play the song for us AND `float &time` which is a float reference that let's us set how long to play the song for!
+`ManageMusic` gives us two useful variables: `char song[PLATFORM_MAX_PATH]` which let's us copy our song's file name so that the VSH plugin internals will play the song for us AND `float &time` which is a float reference that let's us set how long to play the song for!
 
 For example's sake, we want CBS's theme song to play for 140 seconds, which is longer than the actual song but the extra seconds are to leave some moment of silence. Setting up CBS's music looks exactly like this.
 
 ```c++
-public void ManageMusic(char song[FULLPATH], float &time)
+public void ManageMusic(char song[PLATFORM_MAX_PATH], float &time)
 {
 	/// UNFORTUNATELY, we have to get a random boss so we can set our music, tragic I know...
 	/// Remember that you can get a random boss filtered by type as well!
@@ -77,7 +77,7 @@ VSH2_Hook(OnMusic, MyBoss_OnMusic);
 
 ...
 
-public void MyBoss_OnMusic(char song[FULLPATH], float &time, const VSH2Player player)
+public void MyBoss_OnMusic(char song[PLATFORM_MAX_PATH], float& time, const VSH2Player player)
 {
 	int picked_song = player.GetPropInt("iSongPick");
 	int pick = ( picked_song == -1 || picked_song > 2 )
