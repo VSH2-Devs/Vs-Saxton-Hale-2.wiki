@@ -1,4 +1,3 @@
-# [Creating/Adding Bosses Internal to VSH2](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/Creating-or-Adding-Bosses-(Internal-VSH2))
 # [Creating or Adding Bosses (VSH2 Boss Subplugin Tutorial)](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/Creating-or-Adding-Bosses-(VSH2-Boss-Subplugin-Tutorial))
 # [Adding Music to Bosses](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/Adding-Boss-Themes-Music)
 # [Modding Boss Health](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/Modifying-Overriding-Boss-Health)
