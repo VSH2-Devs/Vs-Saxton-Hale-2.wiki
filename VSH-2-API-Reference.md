@@ -1,4 +1,4 @@
-# General Boss and Player API (modules/base.sp)
+# General Boss and Player API
 ## methodmap BaseFighter - applies to both bosses and non-bosses
 ### Properties
 ```c++
