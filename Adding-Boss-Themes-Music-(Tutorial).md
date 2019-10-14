@@ -52,7 +52,7 @@ We use `strcopy` to copy the string called `CBSTheme` (which is a define macro o
 In certain cases, one song isn't enough. Sometimes your player base gets tired of hearing the same song. Such a situation can be rectified by adding multiple songs to a boss! The process is extremely similar to the previous examples, the only difference is that we're setting up our boss file to precache and add multiple songs for download, then we use a VSH2 hook `OnMusic` to shuffle or sequence the songs you give to the boss.
 
 ## Setting Up
-The easiest AND most MINIMAL effort to get multiple songs for a boss is through a multidimensional char array, here's an example using a fake boss called MyBoss.
+The easiest AND most MINIMAL effort to get multiple songs for a boss is through a multidimensional char array, here's an example using a fake boss called **MyBoss**.
 
 ```c++
 // myboss.sp
@@ -80,7 +80,9 @@ VSH2_Hook(OnMusic, MyBoss_OnMusic);
 public void MyBoss_OnMusic(char song[FULLPATH], float &time, const VSH2Player player)
 {
 	int picked_song = player.GetPropInt("iSongPick");
-	int pick = ( picked_song == -1 || picked_song > 2 ) ? GetRandomInt(0, sizeof(MyBossThemes)) : picked_song;
+	int pick = ( picked_song == -1 || picked_song > 2 )
+		? GetRandomInt(0, sizeof(MyBossThemes))
+		: picked_song;
 	strcopy(song, sizeof(song), MyBossThemes[pick]);
 	time = MyBossThemesTime[pick];
 }
