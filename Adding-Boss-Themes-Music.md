@@ -1,5 +1,5 @@
 # Intro
-In some cases, you want your boss to have music in order to spice up the action a little or just to add more personality to your boss; in any case, adding music to your boss is easy BUT this page assumes you know how to make a boss from scratch, if not then please read [how to make your own boss](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/Creating-or-Adding-Bosses)
+In some cases, you want your boss to have music in order to spice up the action a little or just to add more personality to your boss; in any case, adding music to your boss is easy BUT this page assumes you know how to make a boss from scratch, if not then please read [how to make your own boss](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/Creating-or-Adding-Bosses-(VSH2-Boss-Subplugin-Tutorial))
 
 For the example codes, I will use the Christian Brutal Sniper's single theme song.
 
