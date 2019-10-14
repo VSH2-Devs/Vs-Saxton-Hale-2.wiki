@@ -86,6 +86,16 @@ enum { // VSH2 Function Hook Types
 	OnBossTakeDamage_OnAmbassadorHeadshot,
 	OnBossTakeDamage_OnDiamondbackManmelterCrit,
 	OnBossTakeDamage_OnHolidayPunch,
+	
+	OnBossSuperJump,
+	OnBossDoRageStun,
+	OnBossWeighDown,
+	OnRPSTaunt,
+	OnBossAirShotProj,
+	OnBossTakeFallDamage,
+	OnBossGiveRage,
+	OnBossCalcHealth,
+	OnBossTakeDamage_OnTriggerHurt,
 	OnRedPlayerThink
 };
 ```
