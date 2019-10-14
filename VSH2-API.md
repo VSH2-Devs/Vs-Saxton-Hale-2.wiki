@@ -147,3 +147,102 @@ Handle VSH2GameMode_GetHUDHandle();
 bool VSH2GameMode_IsVSHMap();
 ```
 For more information on the GameMode native functions, please see the [Internal GameMode Methods](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/VSH-2-Internal-API-Reference#methods-2).
+
+## General VSH2 Natives
+```c
+int VSH2_RegisterPlugin(const char plugin_name[64]);
+```
+- Register's a plugin as a boss module, you do not need to register your plugin to use VSH2's event hooks.
+Main focus of this native is to keep a head count of bosses and boss IDs.
+
+```c
+native int VSH2_GetMaxBosses();
+```
+- returns the highest boss ID tracked by the VSH2 plugin, useful to see how many bosses are registered to the core VSH2 module.
+
+```c
+native int VSH2_GetRandomBossType(int[] boss_filter, int filter_size=0);
+```
+- returns a randomly picked boss ID. `boss_filter` is used to exclude any boss ID from the randomization. Useful for trying to get a select pick of boss IDs.
+
+## VSH2 Hook Types (anonymous enum)
+```
+OnCallDownloads=0,
+OnBossSelected,
+OnTouchPlayer,
+OnTouchBuilding,
+OnBossThink,
+OnBossModelTimer,
+OnBossDeath,
+OnBossEquipped,
+OnBossInitialized,
+OnMinionInitialized,
+OnBossPlayIntro,
+OnBossTakeDamage,
+OnBossDealDamage,
+OnPlayerKilled,
+OnPlayerAirblasted,
+OnTraceAttack,
+OnBossMedicCall,
+OnBossTaunt,
+OnBossKillBuilding,
+OnBossJarated,
+OnMessageIntro,
+OnBossPickUpItem,
+OnVariablesReset,
+OnUberDeployed,
+OnUberLoop,
+OnMusic,
+OnRoundEndInfo,
+OnLastPlayer,
+OnBossHealthCheck,
+OnControlPointCapped,
+OnBossMenu,
+OnPrepRedTeam,
+OnPlayerHurt,
+OnScoreTally,
+OnItemOverride,
+OnBossDealDamage_OnStomp,
+OnBossDealDamage_OnHitDefBuff,
+OnBossDealDamage_OnHitCritMmmph,
+OnBossDealDamage_OnHitMedic,
+OnBossDealDamage_OnHitDeadRinger,
+OnBossDealDamage_OnHitCloakedSpy,
+OnBossDealDamage_OnHitShield,
+
+OnBossTakeDamage_OnStabbed,
+OnBossTakeDamage_OnTelefragged,
+OnBossTakeDamage_OnSwordTaunt,
+OnBossTakeDamage_OnHeavyShotgun,
+OnBossTakeDamage_OnSniped,
+OnBossTakeDamage_OnThirdDegreed,
+OnBossTakeDamage_OnHitSword,
+OnBossTakeDamage_OnHitFanOWar,
+OnBossTakeDamage_OnHitCandyCane,
+OnBossTakeDamage_OnMarketGardened,
+OnBossTakeDamage_OnPowerJack,
+OnBossTakeDamage_OnKatana,
+OnBossTakeDamage_OnAmbassadorHeadshot,
+OnBossTakeDamage_OnDiamondbackManmelterCrit,
+OnBossTakeDamage_OnHolidayPunch,
+
+OnBossSuperJump,
+OnBossDoRageStun,
+OnBossWeighDown,
+OnRPSTaunt,
+OnBossAirShotProj,
+OnBossTakeFallDamage,
+OnBossGiveRage,
+OnBossCalcHealth,
+OnBossTakeDamage_OnTriggerHurt,
+OnRedPlayerThink
+```
+
+```c
+native void VSH2_Hook(const int callbacktype, VSH2HookCB callback);
+native bool VSH2_HookEx(const int callbacktype, VSH2HookCB callback);
+
+native void VSH2_Unhook(const int callbacktype, VSH2HookCB callback);
+native bool VSH2_UnhookEx(const int callbacktype, VSH2HookCB callback);
+```
+- self explanatory hook and unhook natives 
