@@ -22,68 +22,29 @@ and is fully utilized in `ArenaRoundStart` event...
 ## Changing/Overriding Boss Health
 As VSH2 was designed to do, you have full control over every boss' individual data, that includes health and max health!
 
-The preferred way to override boss health for the round is through the event function `ManageMessageIntro`.
+The preferred way to override boss health for the round is through the event function hook `OnBossCalcHealth`.
 
-`ManageMessageIntro`'s purpose is to announce the health amount of all the bosses to the red players and then set the VSH Gamestate to active.
+Example, let's say we had a boss that has the total health of ALL players! Let's say red team has 20 players that are all soldiers! (200 x 20 = 4000).
 
-Here's how the health messaging works...
+In our Boss module plugin, we hook the function `OnBossCalcHealth`.
+
 ```cpp
-	int i;
-	BaseBoss base;
-	int len = bosses.Length;
-	for( i=0; i<len; ++i ) {
-		base = bosses.Get(i);
-		if( base == view_as< BaseBoss >(0) )
-			continue;
-		
-		/// defined in base.sp
-		char name[MAX_BOSS_NAME_SIZE];
-		base.GetName(name);
-		switch( base.iBossType ) {
-			case -1: {}
-			case Hale, Vagineer, CBS, HHHjr, Bunny:
-				Format(gameMessage, MAXMESSAGE, "%s\n%N has become %s with %i Health", gameMessage, base.index, name, base.iHealth);
-			
-			/// Moving to default, otherwise sub-plugin bosses would always be at the top of the message. A bit picky but seems necessary
-			default: Call_OnMessageIntro(base, gameMessage);
-		}
-	}
+VSH2_Hook(OnBossCalcHealth, MyCustomBoss_OnBossCalcHealth);
 ```
 
-If you have a boss that requires its health to be overridden, it's (obviously) best to change the health during the boss array loop when it's checking each type of boss and assigning the health message string.
+For our purposes, the hook `OnBossCalcHealth` will use the function prototype:
+`function void (const VSH2Player player, int& max_health, const int boss_count, const int red_players);`
 
-Example, let's say we had a boss that has the total health of ALL players! Let's say red team has 20 players that are all soldiers! (200 x 20 = 4000)
-
-thus, we'd modify the above code like so...
 
 ```cpp
-	int i;
-	BaseBoss base;
-	int len = bosses.Length;
-	for( i=0; i<len; ++i ) {
-		base = bosses.Get(i);
-		if( base == view_as< BaseBoss >(0) )
+public void MyCustomBoss_OnBossCalcHealth(const VSH2Player player, int& max_health, const int boss_count, const int red_players)
+{
+	int new_health;
+	for( int n=MaxClients; n; n-- ) {
+		if( !IsClientValid(n) || !IsPlayerAlive(n) || IsClientObserver(n) || VSH2Player(n).bIsBoss )
 			continue;
-		
-		/// defined in base.sp
-		char name[MAX_BOSS_NAME_SIZE];
-		base.GetName(name);
-		switch( base.iBossType ) {
-			case -1: {}
-			case Hale, Vagineer, CBS, HHHjr, Bunny:
-				Format(gameMessage, MAXMESSAGE, "%s\n%N has become %s with %i Health", gameMessage, base.index, name, base.iHealth);
-			case CustomBoss: {
-				base.iMaxHealth = 0;
-				for( int n=MaxClients ; n ; n-- ) {
-					if( !IsClientValid(n) || !IsPlayerAlive(n) || IsClientObserver(n) || BaseBoss(n).bIsBoss )
-						continue;
-					base.iMaxHealth += GetEntProp(n, Prop_Data, "m_iMaxHealth");
-				}
-				/// set boss health to new calculation!
-				base.iHealth = base.iMaxHealth;
-				Format(gameMessage, MAXMESSAGE, "%s\n%N has become %s with %i Health", gameMessage, base.index, name, base.iHealth);
-			}
-			default: Call_OnMessageIntro(base, gameMessage);
-		}
+		new_health += GetEntProp(n, Prop_Data, "m_iMaxHealth");
 	}
+	max_health = new_health;
+}
 ```
