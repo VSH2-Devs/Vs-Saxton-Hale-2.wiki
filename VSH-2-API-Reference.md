@@ -57,11 +57,6 @@ int iSongPick
 - get/set the preferred song/background theme for the player
 
 ```c++
-int iHealTarget
-```
-- gets the index of the patient the medic is healing
-
-```c++
 int iOwnerBoss
 ```
 - gets the entity index of the boss who owns this player (Set this property using the boss' userid)
@@ -320,7 +315,7 @@ Or even better, make your own if necessary.
 ```c++
  void GiveRage(const int damage)
 ```
-- generic health based calculated method to give rage to the boss, the formula works as `( damage/sqrt(currentHealth)*4.0 )`. If necessary, you can make your own for your custom bosses
+- generic health based calculated method to give rage to the boss, the formula works as `damage/sqrt(currentHealth)*1.76`. If necessary, you can make your own for your custom bosses
 
 ```c++
  void MakeBossAndSwitch(const int type, bool callEvent)
@@ -347,6 +342,34 @@ bool SetName(char name[MAX_BOSS_NAME_SIZE])
 ```
 - Sets the name of the boss, `MAX_BOSS_NAME_SIZE` is 64 bytes large.
 
+```c++
+void SuperJump(const float power, const float reset)
+```
+- performs the generic super jump ability.
+
+```c++
+void WeighDown(const float reset)
+```
+- performs the generic weighdown ability.
+
+```c++
+void PlayVoiceClip(const char[] vclip, const int flags)
+```
+- player a boss specific voice clip, using different voice flags for effects.
+
+Available Voice flags:
+```
+VSH2_VOICE_ALL
+VSH2_VOICE_ABILITY
+VSH2_VOICE_RAGE
+VSH2_VOICE_SPREE
+VSH2_VOICE_STABBED
+VSH2_VOICE_WIN
+VSH2_VOICE_LOSE
+VSH2_VOICE_INTRO
+VSH2_VOICE_LASTGUY
+```
+
 # Gamemode Manager API (modules/gamemode.sp)
 ## methodmap VSHGameMode - controls the VSH mod and functionality
 ### Properties
@@ -356,8 +379,7 @@ int iRoundState
 - get/set the current Round State of the gamemode. Here's the enum for it.
 
 ```c++
-enum /* VSH2 Round States */
-{
+enum /** VSH2 Round States */ {
 	StateDisabled = -1,
 	StateStarting = 0,
 	StateRunning = 1,
