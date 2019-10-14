@@ -125,4 +125,25 @@ void VSH2GameMode_SetPropFloat(const char prop_name[64], float value)
 void VSH2GameMode_SetPropAny(const char prop_name[64], any value);
 ```
 
-For the list of properties available from the GameMode manager, please see [The GameMode Manager properties in the VSH2 Internal API Ref](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/VSH-2-Internal-API-Reference#properties-2).
+For the list of properties available from the GameMode manager, please see [The GameMode Manager properties](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/VSH-2-Internal-API-Reference#properties-2).
+
+```c
+VSH2Player VSH2GameMode_FindNextBoss();
+VSH2Player VSH2GameMode_GetRandomBoss(const bool IsAlive);
+VSH2Player VSH2GameMode_GetBossByType(const bool IsAlive, const int BossType);
+
+int VSH2GameMode_CountMinions(const bool IsAlive);
+int VSH2GameMode_CountBosses(const bool IsAlive);
+int VSH2GameMode_GetTotalBossHealth();
+int VSH2GameMode_GetTotalRedPlayers();
+int VSH2GameMode_GetBosses(VSH2Player[] bosses, bool balive);
+
+void VSH2GameMode_SearchForItemPacks();
+void VSH2GameMode_UpdateBossHealth();
+void VSH2GameMode_GetBossType();
+
+Handle VSH2GameMode_GetHUDHandle();
+
+bool VSH2GameMode_IsVSHMap();
+```
+For more information on the GameMode native functions, please see the [Internal GameMode Methods](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/VSH-2-Internal-API-Reference#methods-2).
