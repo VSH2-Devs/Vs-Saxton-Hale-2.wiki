@@ -238,6 +238,143 @@ OnBossTakeDamage_OnTriggerHurt,
 OnRedPlayerThink
 ```
 
+## VSH2HookCB (function typeset)
+```c
+/**
+	OnBossSelected
+	OnBossThink
+	OnBossModelTimer
+	OnBossDeath
+	OnBossEquipped
+	OnBossInitialized
+	OnBossPlayIntro
+	OnBossMedicCall
+	OnBossTaunt
+	OnVariablesReset
+	OnPrepRedTeam
+	OnRedPlayerThink
+	OnLastPlayer - Player is a random boss in this case.
+	OnBossSuperJump
+	OnBossWeighDown
+*/
+function Action (const VSH2Player player);
+function void (const VSH2Player player);
+
+/**
+	OnTouchPlayer - victim is boss, attacker is other player.
+	OnBossJarated
+	OnUberDeployed - Victim is medic, Attacker (Check if valid) is uber target
+	OnUberLoop - Victim is medic, Attacker (Check if valid) is uber target
+	OnRPSTaunt - victim is loser, attacker is winner.
+	OnMinionInitialized - victim is minion, attacker is the owner/master boss.
+*/
+function Action (const VSH2Player victim, const VSH2Player attacker);
+function void (const VSH2Player victim, const VSH2Player attacker);
+
+/// OnTouchBuilding
+function Action (const VSH2Player attacker, const int BuildingRef);
+function void (const VSH2Player attacker, const int BuildingRef);
+
+/// OnBossKillBuilding
+function Action (const VSH2Player attacker, const int building, Event event);
+function void (const VSH2Player attacker, const int building, Event event);
+
+/** Boss Specific OnTakeDamage hooks
+ * OnBossTakeDamage -> use if your boss requires completely custom take damage code.
+ * OnBossDealDamage -> use if your boss requires completely custom deal damage code.
+ * OnBossDealDamage_OnStomp -> when boss mantread-stomps a player.
+ * OnBossDealDamage_OnHitDefBuff -> hit's players buffed with Battalion's Backup banner.
+ * OnBossDealDamage_OnHitCritMmmph -> hitting someone under phlog buff.
+ * OnBossDealDamage_OnHitMedic -> hitting a medic.
+ * OnBossDealDamage_OnHitDeadRinger -> hitting a spy that has Dead Ringer.
+ * OnBossDealDamage_OnHitCloakedSpy -> hitting a spy that is cloaked.
+ * OnBossDealDamage_OnHitShield -> hitting a player equipped with demoknight shield or razorback.
+ * 
+ * OnBossTakeDamage_OnStabbed -> boss got backstabbed!
+ * OnBossTakeDamage_OnTelefragged -> boss got telefragged
+ * OnBossTakeDamage_OnSwordTaunt -> boss got hit by a demo sword swing taunt.
+ * OnBossTakeDamage_OnHeavyShotgun -> boss got shot by a heavy weapons guy's shotgun.
+ * OnBossTakeDamage_OnSniped -> Boss is shot with a sniper rifle.
+ * OnBossTakeDamage_OnThirdDegreed -> Boss is hit with third degree pyro melee.
+ * OnBossTakeDamage_OnHitSword -> Boss is hit with demo sword that accrues heads.
+ * OnBossTakeDamage_OnHitFanOWar -> boss is hit with scout Fan O' War.
+ * OnBossTakeDamage_OnHitCandyCane -> boss is hit with scout Candy Cane.
+ * OnBossTakeDamage_OnMarketGardened -> boss is hit with market garden in midair.
+ * OnBossTakeDamage_OnPowerJack -> boss is hit with power jack.
+ * OnBossTakeDamage_OnKatana -> boss is hit with katana.
+ * OnBossTakeDamage_OnAmbassadorHeadshot -> boss is headshotted with ambassador spy pistol.
+ * OnBossTakeDamage_OnDiamondbackManmelterCrit -> boss is hit with a crit from manmelter or diamondback.
+ * OnBossTakeDamage_OnHolidayPunch -> boss is hit with the Holiday Punch HWG melee.
+ * OnBossAirShotProj -> when a boss was airshotted by a projectile.
+ * OnBossTakeFallDamage
+ * OnBossTakeDamage_OnTriggerHurt
+ */
+function Action (VSH2Player victim, int& attacker, int& inflictor, float& damage, int& damagetype, int& weapon, float damageForce[3], float damagePosition[3], int damagecustom);
+
+/**
+	OnPlayerKilled
+	OnPlayerAirblasted - player is the airblaster
+	OnPlayerHurt
+*/
+function Action (const VSH2Player player, const VSH2Player victim, Event event);
+function void (const VSH2Player player, const VSH2Player victim, Event event);
+
+/// OnTraceAttack
+function Action (const VSH2Player victim, const VSH2Player attacker, int& inflictor, float& damage, int& damagetype, int& ammotype, int hitbox, int hitgroup);
+function void (const VSH2Player victim, const VSH2Player attacker, int& inflictor, float& damage, int& damagetype, int& ammotype, int hitbox, int hitgroup);
+
+/// OnMessageIntro
+function Action (const VSH2Player player, char message[512]);
+function void (const VSH2Player player, char message[512]);
+
+/**
+	OnBossHealthCheck - bossBool determines if command user was the boss
+	OnRoundEndInfo - bossBool determines if boss won the round
+*/
+function Action (const VSH2Player player, bool bossBool, char message[512]);
+function void (const VSH2Player player, bool bossBool, char message[512]);
+
+/// OnMusic
+function Action (char song[PLATFORM_MAX_PATH], float& time, const VSH2Player player);
+function void (char song[PLATFORM_MAX_PATH], float& time, const VSH2Player player);
+
+/// OnControlPointCapped
+function Action (char cappers[MAXPLAYERS+1], const int team);
+function void (char cappers[MAXPLAYERS+1], const int team);
+
+/// OnCallDownloads
+function Action ();
+function void ();
+
+/// OnBossPickUpItem
+function Action (const VSH2Player player, const char item[64]);
+function void (const VSH2Player player, const char item[64]);
+
+/// OnBossMenu
+function void (Menu& menu);
+
+/// OnScoreTally
+function Action (const VSH2Player player, int& points_earned, int& queue_earned);
+function void (const VSH2Player player, int& points_earned, int& queue_earned);
+
+/// OnItemOverride
+function Action (const VSH2Player player, const char[] classname, int itemdef, Handle& item);
+function void (const VSH2Player player, const char[] classname, int itemdef, Handle& item);
+
+/// OnBossDoRageStun
+function Action (const VSH2Player player, float& distance);
+function void (const VSH2Player player, float& distance);
+
+/// OnBossGiveRage
+function Action (const VSH2Player player, const int damage, float& calcd_rage);
+function void (const VSH2Player player, const int damage, float& calcd_rage);
+
+/// OnBossCalcHealth
+function Action (const VSH2Player player, int& max_health, const int boss_count, const int red_players);
+function void (const VSH2Player player, int& max_health, const int boss_count, const int red_players);
+```
+
+## VSH2 Hook Natives
 ```c
 native void VSH2_Hook(const int callbacktype, VSH2HookCB callback);
 native bool VSH2_HookEx(const int callbacktype, VSH2HookCB callback);
@@ -245,4 +382,4 @@ native bool VSH2_HookEx(const int callbacktype, VSH2HookCB callback);
 native void VSH2_Unhook(const int callbacktype, VSH2HookCB callback);
 native bool VSH2_UnhookEx(const int callbacktype, VSH2HookCB callback);
 ```
-- self explanatory hook and unhook natives 
+- self explanatory hook and unhook natives. `callbacktype` is the VSH2 Hook Type enum value. `callback` is the name of a function that uses the required VSH2HookCB function prototype typesets above.
