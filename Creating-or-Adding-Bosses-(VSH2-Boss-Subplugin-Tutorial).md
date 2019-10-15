@@ -51,11 +51,12 @@ public void MyBoss_OnBossThink(const VSH2Player boss)
 		return;
 	/// execute our boss' think code here!
 }
-public void OnAllPluginsLoaded()
-{
-	g_iBossID = VSH2_RegisterPlugin("my_custom_boss");
-	if( !VSH2_HookEx(OnBossThink, MyBoss_OnBossThink) )
-		LogError("Error loading OnBossThink forwards for MyBoss addon.");
+public void OnLibraryAdded(const char[] name) {
+	if( StrEqual(name, "VSH2") ) {
+		g_iBossID = VSH2_RegisterPlugin("my_custom_boss");
+		if( !VSH2_HookEx(OnBossThink, MyBoss_OnBossThink) )
+			LogError("Error loading OnBossThink forwards for MyBoss addon.");
+	}
 }
 ```
 In the above example, we use `VSH2_HookEx` to make sure that the hook was successful; you could simply use `VSH2_Hook` but it's nice to be safe at times! As you can see in the above example, we created our boss think forward function and hooked it to `OnBossThink`, now every time the boss think function runs, our think function will be called!
