@@ -15,9 +15,9 @@ Creating an addon module for VSH2, whether it's a boss or some other type of add
 For addons to work properly, you cannot use `OnPluginStart` but you can use `OnAllPluginsLoaded`, this is so we can make sure that VSH2 itself has already been loaded.
 ```c
 int g_iBossID;
-public void OnAllPluginsLoaded()
-{
-	g_iBossID = VSH2_RegisterPlugin("my_boss_name");
+public void OnLibraryAdded(const char[] name) {
+	if( StrEqual(name, "VSH2") )
+		g_iBossID = VSH2_RegisterPlugin("my_boss_name");
 }
 ```
 Inside `OnAllPluginsLoaded`, if you are creating specifically a boss addon, you must register it using `VSH2_RegisterPlugin`, otherwise you still need to load VSH2 Hooks for the addon which is coming up next. Note that we have a global `g_iBossID`, this is because `VSH2_RegisterPlugin` returns the runtime ID that is assigned to the addon!
