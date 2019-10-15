@@ -69,7 +69,7 @@ VSH2_Hook(OnBossMenu, MyBoss_OnBossMenu);
 ```
 which is invoked when boss-oriented menus are executed.
 
-To actually make our boss available from the boss menu, we use a method that uses the boss' dynamically given Boss ID but in a maintainable way by converting its given value to a string and passing that string value. Like so:
+To actually make our boss available from the boss menu, we use a method that uses the boss' dynamically given Boss ID but in a maintainable way by converting its given value to a string as the boss ID. Like so:
 ```c
 public void MyBoss_OnBossMenu(Menu& menu)
 {
@@ -77,3 +77,4 @@ public void MyBoss_OnBossMenu(Menu& menu)
 	menu.AddItem(tostr, "My Boss");
 }
 ```
+So when the menu user selects your boss, the dynamic Boss ID will be carried over.
