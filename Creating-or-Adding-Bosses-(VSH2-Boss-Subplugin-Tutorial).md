@@ -59,3 +59,21 @@ public void OnAllPluginsLoaded()
 }
 ```
 In the above example, we use `VSH2_HookEx` to make sure that the hook was successful; you could simply use `VSH2_Hook` but it's nice to be safe at times! As you can see in the above example, we created our boss think forward function and hooked it to `OnBossThink`, now every time the boss think function runs, our think function will be called!
+
+# Adding your Boss to menus
+Given that VSH2 has built in support for Boss data in menus, it'd be very convenient for our boss to show up in menus like `!setboss` or `!hale_special`.
+
+To achieve this, we hook to a forward called `OnBossMenu`:
+```c
+VSH2_Hook(OnBossMenu, MyBoss_OnBossMenu);
+```
+which is invoked when boss-oriented menus are executed.
+
+To actually make our boss available from the boss menu, we use a method that uses the boss' dynamically given Boss ID but in a maintainable way by converting its given value to a string and passing that string value. Like so:
+```c
+public void MyBoss_OnBossMenu(Menu& menu)
+{
+	char tostr[10]; IntToString(g_iBossID, tostr, sizeof(tostr));
+	menu.AddItem(tostr, "My Boss");
+}
+```
