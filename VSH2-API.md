@@ -236,6 +236,7 @@ OnBossGiveRage,
 OnBossCalcHealth,
 OnBossTakeDamage_OnTriggerHurt,
 OnBossTakeDamage_OnMantreadsStomp,
+OnBossThinkPost
 OnRedPlayerThink
 ```
 
@@ -257,6 +258,7 @@ OnRedPlayerThink
 	OnLastPlayer - Player is a random boss in this case.
 	OnBossSuperJump
 	OnBossWeighDown
+	OnBossThinkPost
 */
 function Action (const VSH2Player player);
 function void (const VSH2Player player);
