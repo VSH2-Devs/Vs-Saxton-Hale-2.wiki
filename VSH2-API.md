@@ -59,6 +59,12 @@ returns userid of the player.
 #### `index`
 return the bare player index integer.
 
+### `hOwnerBoss`
+Convenient `VSH2Player` wrapper over `iOwnerBoss` property.
+
+### `hUberTarget`
+Convenient `VSH2Player` wrapper over `iUberTarget` property.
+
 ### Native Methods
 
 ```c
@@ -72,13 +78,6 @@ bool SetPropAny(const char prop_name[64], any value);
 ```
 
 For a list of available properties & more information on the methods, please see [The VSH2 Internal API Reference](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/VSH-2-Internal-API-Reference#properties).
-
-```csharp
-property VSH2Player hOwnerBoss;
-property VSH2Player hUberTarget;
-```
-Convenience properties that use a `VSH2Player` wrapper over the userids that `iOwnerBoss` and `iUberTarget` use.
-
 
 ```c
 void ConvertToMinion(const float spawntime);
