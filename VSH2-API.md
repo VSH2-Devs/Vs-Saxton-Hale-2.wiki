@@ -73,6 +73,13 @@ bool SetPropAny(const char prop_name[64], any value);
 
 For a list of available properties & more information on the methods, please see [The VSH2 Internal API Reference](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/VSH-2-Internal-API-Reference#properties).
 
+```csharp
+property VSH2Player hOwnerBoss;
+property VSH2Player hUberTarget;
+```
+Convenience properties that use a `VSH2Player` wrapper over the userids that `iOwnerBoss` and `iUberTarget` use.
+
+
 ```c
 void ConvertToMinion(const float spawntime);
 int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att);
@@ -91,8 +98,10 @@ int GetClipTable(const int wepslot);
 void SetClipTable(const int wepslot, const int amount);
 	
 int GetHealTarget();
+VSH2Player GetHealPatient();
 bool IsNearDispenser();
 bool IsInRange(const int target, const float dist, bool pTrace=false);
+bool IsPlayerInRange(VSH2Player target, const float dist, bool pTrace=false);
 void RemoveBack(int[] indices, const int len);
 int FindBack(int[] indices, const int len);
 int ShootRocket(bool bCrit=false, float vPosition[3], float vAngles[3], const float flSpeed, const float dmg, const char[] model, bool arc=false);
@@ -167,7 +176,7 @@ native int VSH2_GetRandomBossType(int[] boss_filter, int filter_size=0);
 
 ## VSH2 Hook Types (anonymous enum)
 ```
-OnCallDownloads=0,
+OnCallDownloads,
 OnBossSelected,
 OnTouchPlayer,
 OnTouchBuilding,
@@ -236,7 +245,7 @@ OnBossGiveRage,
 OnBossCalcHealth,
 OnBossTakeDamage_OnTriggerHurt,
 OnBossTakeDamage_OnMantreadsStomp,
-OnBossThinkPost
+OnBossThinkPost,
 OnRedPlayerThink
 ```
 
@@ -387,3 +396,24 @@ native void VSH2_Unhook(const int callbacktype, VSH2HookCB callback);
 native bool VSH2_UnhookEx(const int callbacktype, VSH2HookCB callback);
 ```
 - self explanatory hook and unhook natives. `callbacktype` is the VSH2 Hook Type enum value. `callback` is the name of a function that uses the required VSH2HookCB function prototype typesets above.
+
+## VSH2 Stock/Helper Functions
+### VSH2 Common Boss Thinks
+```c
+void VSH2_SpeedThink(VSH2Player boss, const float iota);
+void VSH2_GlowThink(VSH2Player boss, const float decrease);
+bool VSH2_SuperJumpThink(VSH2Player boss, const float charging, const float jumpcharge);
+void VSH2_WeighDownThink(VSH2Player boss, const float weighdown_time, const float incr);
+```
+- Boss think functions that are commonly used by most boss abilities and mechanics.
+
+### VSH2 Boss Asset Helpers
+```c
+void CheckDownload(const char[] dlpath);
+void PrepareSound(const char[] sound_path);
+void DownloadSoundList(const char[][] file_list, int size);
+void PrecacheSoundList(const char[][] file_list, int size);
+void PrepareMaterial(const char[] matpath);
+void DownloadMaterialList(const char[][] file_list, int size);
+int PrepareModel(const char[] model_path, bool model_only = false);
+```
