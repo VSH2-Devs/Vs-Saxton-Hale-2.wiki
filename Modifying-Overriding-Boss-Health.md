@@ -5,12 +5,12 @@ Usually, VSH2 handles boss health calculations as well as the health calculation
 Boss' health formula is as follows...
 
 `round( [ ([(a+b) * (b-c)]^d) + x ] / y )`
-a - initial health amount.
-b - amount of red players.
-c - subtraction iota.
-d - exponent iota.
-x - additional health iota.
-y - amount of bosses.
+* `a` - initial health amount.
+* `b` - amount of red players.
+* `c` - subtraction iota.
+* `d` - exponent iota.
+* `x` - additional health iota.
+* `y` - amount of bosses.
 
 This formula is better represented by the stock function `CalcBossHealth`
 
