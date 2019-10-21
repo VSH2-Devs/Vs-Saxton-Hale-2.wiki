@@ -3,7 +3,7 @@
 `64`
 
 ## MAXMESSAGE
-`512`
+`128`
 
 ## VSH2 Round States (anonymous enum)
 ```c
