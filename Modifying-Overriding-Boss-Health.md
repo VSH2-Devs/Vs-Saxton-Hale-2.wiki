@@ -39,9 +39,11 @@ VSH2_Hook(OnBossCalcHealth, MyCustomBoss_OnBossCalcHealth);
 ```
 
 For our purposes, the hook `OnBossCalcHealth` will use the function prototype:
-`function void (const VSH2Player player, int& max_health, const int boss_count, const int red_players);`
+```c
+function void (const VSH2Player player, int& max_health, const int boss_count, const int red_players);
+```
 
-
+So it would look like this in our addon plugin:
 ```cpp
 public void MyCustomBoss_OnBossCalcHealth(const VSH2Player player, int& max_health, const int boss_count, const int red_players)
 {
