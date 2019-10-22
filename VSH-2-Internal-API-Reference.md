@@ -552,3 +552,13 @@ void CheckTeleToSpawn()
 int GetBosses(BaseBoss[] bossarray, const bool balive)
 ```
 - gets bosses by filling in a buffer and returns the amount of bosses filled into the buffer, can also filter by living bosses.
+
+```c++
+int GetFighters(BaseBoss[] redarray, const bool balive)
+```
+- gets the RED players by filling in a buffer and returns the amount of RED players filled into the buffer, can also filter by living players.
+
+```c++
+int GetMinions(BaseBoss[] marray, const bool balive)
+```
+- gets the minions by filling in a buffer and returns the amount of minions filled into the buffer, can also filter by living minions.
