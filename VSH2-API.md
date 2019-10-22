@@ -150,7 +150,9 @@ int VSH2GameMode_CountMinions(const bool IsAlive);
 int VSH2GameMode_CountBosses(const bool IsAlive);
 int VSH2GameMode_GetTotalBossHealth();
 int VSH2GameMode_GetTotalRedPlayers();
-int VSH2GameMode_GetBosses(VSH2Player[] bosses, bool balive);
+int VSH2GameMode_GetBosses(VSH2Player[] bosses, bool balive=true);
+int VSH2GameMode_GetFighters(VSH2Player[] redplayers, bool balive=true);
+int VSH2GameMode_GetMinions(VSH2Player[] minions, bool balive=true);
 
 void VSH2GameMode_SearchForItemPacks();
 void VSH2GameMode_UpdateBossHealth();
@@ -251,7 +253,8 @@ OnBossCalcHealth,
 OnBossTakeDamage_OnTriggerHurt,
 OnBossTakeDamage_OnMantreadsStomp,
 OnBossThinkPost,
-OnRedPlayerThink
+OnRedPlayerThink,
+OnBossEquippedPost
 ```
 
 ## VSH2HookCB (function typeset)
@@ -273,6 +276,7 @@ OnRedPlayerThink
 	OnBossSuperJump
 	OnBossWeighDown
 	OnBossThinkPost
+	OnBossEquippedPost
 */
 function Action (const VSH2Player player);
 function void (const VSH2Player player);
