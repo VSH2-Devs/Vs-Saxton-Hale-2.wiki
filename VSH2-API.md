@@ -5,6 +5,9 @@
 ## MAXMESSAGE
 `128`
 
+## MAX_PANEL_MSG
+`512`
+
 ## VSH2 Round States (anonymous enum)
 ```c
 StateDisabled = -1,
