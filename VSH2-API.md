@@ -3,7 +3,7 @@
 `64`
 
 ## MAXMESSAGE
-`128`
+`1024`
 
 ## MAX_PANEL_MSG
 `512`
@@ -70,6 +70,9 @@ Convenient `VSH2Player` wrapper over `iOwnerBoss` property.
 
 ### `hUberTarget`
 Convenient `VSH2Player` wrapper over `iUberTarget` property.
+
+### `iHealth`
+property wrapper over `GetClientHealth` and `SetEntityHealth`.
 
 ### Native Methods
 
