@@ -385,6 +385,8 @@ function void (const VSH2Player player, int& points_earned, int& queue_earned);
 /// OnItemOverride
 function Action (const VSH2Player player, const char[] classname, int itemdef, Handle& item);
 function void (const VSH2Player player, const char[] classname, int itemdef, Handle& item);
+function Action (const VSH2Player player, const char[] classname, int itemdef, TF2Item& item);
+function void (const VSH2Player player, const char[] classname, int itemdef, TF2Item& item);
 
 /// OnBossDoRageStun
 function Action (const VSH2Player player, float& distance);
