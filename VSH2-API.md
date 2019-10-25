@@ -3,7 +3,7 @@
 `64`
 
 ## MAXMESSAGE
-`1024`
+`512`
 
 ## MAX_PANEL_MSG
 `512`
