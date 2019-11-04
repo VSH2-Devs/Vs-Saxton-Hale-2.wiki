@@ -110,6 +110,7 @@ VSH2Player GetHealPatient();
 bool IsNearDispenser();
 bool IsInRange(const int target, const float dist, bool pTrace=false);
 bool IsPlayerInRange(VSH2Player target, const float dist, bool pTrace=false);
+int GetPlayersInRange(VSH2Player[] players, const float dist, bool trace=false);
 void RemoveBack(int[] indices, const int len);
 int FindBack(int[] indices, const int len);
 int ShootRocket(bool bCrit=false, float vPosition[3], float vAngles[3], const float flSpeed, const float dmg, const char[] model, bool arc=false);
