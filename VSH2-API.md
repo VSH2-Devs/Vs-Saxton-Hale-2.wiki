@@ -139,7 +139,7 @@ float VSH2GameMode_GetPropFloat(const char prop_name[64]);
 any VSH2GameMode_GetPropAny(const char prop_name[64]);
 
 void VSH2GameMode_SetPropInt(const char prop_name[64], int value);
-void VSH2GameMode_SetPropFloat(const char prop_name[64], float value)
+void VSH2GameMode_SetPropFloat(const char prop_name[64], float value);
 void VSH2GameMode_SetPropAny(const char prop_name[64], any value);
 ```
 
