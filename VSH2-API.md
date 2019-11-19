@@ -120,6 +120,8 @@ void ConvertToBoss();
 void GiveRage(const int damage);
 void MakeBossAndSwitch(const int type, const bool callEvent);
 void DoGenericStun(const float rageDist);
+void StunPlayers(float rage_dist, float stun_time=5.0);
+void StunBuildings(float rage_dist, float sentry_stun_time=8.0);
 void RemoveAllItems();
 	
 bool GetName(const char buffer[MAX_BOSS_NAME_SIZE]);
@@ -184,6 +186,16 @@ native int VSH2_GetMaxBosses();
 native int VSH2_GetRandomBossType(int[] boss_filter, int filter_size=0);
 ```
 - returns a randomly picked boss ID. `boss_filter` is used to exclude any boss ID from the randomization. Useful for trying to get a select pick of boss IDs.
+
+```c
+native StringMap VSH2_GetBossIDs(bool registered_only=false);
+```
+- returns a StringMap of the bosses and their IDs. Set `registered_only` to true if you just need the IDs of custom-addon bosses. **The given StringMap must be freed when done with**.
+
+```c
+native void VSH2_StopMusic(bool reset_time=true);
+```
+- Stops the current background music, set `reset_time` to false if you don't want another song to immediately play.
 
 ## VSH2 Hook Types (anonymous enum)
 ```
@@ -258,7 +270,8 @@ OnBossTakeDamage_OnTriggerHurt,
 OnBossTakeDamage_OnMantreadsStomp,
 OnBossThinkPost,
 OnRedPlayerThink,
-OnBossEquippedPost
+OnBossEquippedPost,
+OnPlayerTakeFallDamage,
 ```
 
 ## VSH2HookCB (function typeset)
@@ -334,6 +347,7 @@ function void (const VSH2Player attacker, const int building, Event event);
  * OnBossTakeFallDamage
  * OnBossTakeDamage_OnTriggerHurt
  * OnBossTakeDamage_OnMantreadsStomp
+ * OnPlayerTakeFallDamage -> when a red takes fall dmg.
  */
 function Action (VSH2Player victim, int& attacker, int& inflictor, float& damage, int& damagetype, int& weapon, float damageForce[3], float damagePosition[3], int damagecustom);
 
@@ -431,4 +445,5 @@ void PrecacheSoundList(const char[][] file_list, int size);
 void PrepareMaterial(const char[] matpath);
 void DownloadMaterialList(const char[][] file_list, int size);
 int PrepareModel(const char[] model_path, bool model_only = false);
+bool IsStockSound(char sample[PLATFORM_MAX_PATH]);
 ```
