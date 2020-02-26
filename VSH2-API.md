@@ -114,6 +114,7 @@ int GetPlayersInRange(VSH2Player[] players, const float dist, bool trace=false);
 void RemoveBack(int[] indices, const int len);
 int FindBack(int[] indices, const int len);
 int ShootRocket(bool bCrit=false, float vPosition[3], float vAngles[3], const float flSpeed, const float dmg, const char[] model, bool arc=false);
+void Heal(const int health, bool on_hud=false);
 	
 /// Boss oriented methods
 void ConvertToBoss();
