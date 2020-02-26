@@ -217,6 +217,11 @@ int ShootRocket(bool bCrit=false, float vPosition[3], float vAngles[3], const fl
 ```
 - shoots a rocket-like, arc-able projectile from the player.
 
+```c++
+void Heal(const int health, bool on_hud=false)
+```
+- heals the player with option to show the health gained on the hud.
+
 ## methodmap BaseBoss - derives from `BaseFigher`, this is the methodmap all bosses (must) inherit from
 ### Properties
 ```c++
