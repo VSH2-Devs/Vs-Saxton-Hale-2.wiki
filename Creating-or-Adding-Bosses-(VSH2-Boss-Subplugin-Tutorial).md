@@ -79,3 +79,5 @@ public void MyBoss_OnBossMenu(Menu& menu)
 }
 ```
 So when the menu user selects your boss, the dynamic Boss ID will be carried over.
+
+For a full template/example code that can be modified, please have a look at and/or copy the [VSH2 Boss Template](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/blob/develop/addons/sourcemod/scripting/vsh2boss_template.sp).
