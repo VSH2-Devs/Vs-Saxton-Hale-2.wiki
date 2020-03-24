@@ -273,6 +273,7 @@ OnBossThinkPost,
 OnRedPlayerThink,
 OnBossEquippedPost,
 OnPlayerTakeFallDamage,
+OnSoundHook,
 ```
 
 ## VSH2HookCB (function typeset)
