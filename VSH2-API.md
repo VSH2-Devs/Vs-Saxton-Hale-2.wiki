@@ -415,6 +415,10 @@ function void (const VSH2Player player, const int damage, float& calcd_rage);
 /// OnBossCalcHealth
 function Action (const VSH2Player player, int& max_health, const int boss_count, const int red_players);
 function void (const VSH2Player player, int& max_health, const int boss_count, const int red_players);
+
+/// OnSoundHook
+function Action (const VSH2Player player, char sample[PLATFORM_MAX_PATH], int& channel, float& volume, int& level, int& pitch, int& flags);
+function void (const VSH2Player player, char sample[PLATFORM_MAX_PATH], int& channel, float& volume, int& level, int& pitch, int& flags);
 ```
 
 ## VSH2 Hook Natives
@@ -447,4 +451,5 @@ void PrepareMaterial(const char[] matpath);
 void DownloadMaterialList(const char[][] file_list, int size);
 int PrepareModel(const char[] model_path, bool model_only = false);
 bool IsStockSound(char sample[PLATFORM_MAX_PATH]);
+bool IsVoiceLine(char sample[PLATFORM_MAX_PATH]);
 ```
