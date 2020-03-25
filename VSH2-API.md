@@ -175,7 +175,7 @@ For more information on the GameMode native functions, please see the [Internal 
 ```c
 int VSH2_RegisterPlugin(const char plugin_name[64]);
 ```
-- Register's a plugin as a boss module, you do not need to register your plugin to use VSH2's event hooks.
+- Registers a plugin as a boss module, you do not need to register your plugin to use VSH2's event hooks.
 Main focus of this native is to keep a head count of bosses and boss IDs.
 
 ```c
