@@ -179,22 +179,22 @@ int VSH2_RegisterPlugin(const char plugin_name[64]);
 Main focus of this native is to keep a head count of bosses and boss IDs.
 
 ```c
-native int VSH2_GetMaxBosses();
+int VSH2_GetMaxBosses();
 ```
 - returns the highest boss ID tracked by the VSH2 plugin, useful to see how many bosses are registered to the core VSH2 module.
 
 ```c
-native int VSH2_GetRandomBossType(int[] boss_filter, int filter_size=0);
+int VSH2_GetRandomBossType(int[] boss_filter, int filter_size=0);
 ```
 - returns a randomly picked boss ID. `boss_filter` is used to exclude any boss ID from the randomization. Useful for trying to get a select pick of boss IDs.
 
 ```c
-native StringMap VSH2_GetBossIDs(bool registered_only=false);
+StringMap VSH2_GetBossIDs(bool registered_only=false);
 ```
 - returns a StringMap of the bosses and their IDs. Set `registered_only` to true if you just need the IDs of custom-addon bosses. **The given StringMap must be freed when done with**.
 
 ```c
-native void VSH2_StopMusic(bool reset_time=true);
+void VSH2_StopMusic(bool reset_time=true);
 ```
 - Stops the current background music, set `reset_time` to false if you don't want another song to immediately play.
 
