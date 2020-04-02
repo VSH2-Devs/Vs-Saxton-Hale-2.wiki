@@ -274,6 +274,7 @@ OnRedPlayerThink,
 OnBossEquippedPost,
 OnPlayerTakeFallDamage,
 OnSoundHook,
+OnRoundStart,
 ```
 
 ## VSH2HookCB (function typeset)
@@ -420,6 +421,9 @@ function void (const VSH2Player player, int& max_health, const int boss_count, c
 /// OnSoundHook
 function Action (const VSH2Player player, char sample[PLATFORM_MAX_PATH], int& channel, float& volume, int& level, int& pitch, int& flags);
 function void (const VSH2Player player, char sample[PLATFORM_MAX_PATH], int& channel, float& volume, int& level, int& pitch, int& flags);
+
+/// OnRoundStart
+function void (const VSH2Player[] bosses, const int boss_count, const VSH2Player[] red_players, const int red_count);
 ```
 
 ## VSH2 Hook Natives
