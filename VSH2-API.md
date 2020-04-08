@@ -115,6 +115,9 @@ void RemoveBack(int[] indices, const int len);
 int FindBack(int[] indices, const int len);
 int ShootRocket(bool bCrit=false, float vPosition[3], float vAngles[3], const float flSpeed, const float dmg, const char[] model, bool arc=false);
 void Heal(const int health, bool on_hud=false);
+
+void PlayMusic(const float vol=100.0);
+void StopMusic();
 	
 /// Boss oriented methods
 void ConvertToBoss();
@@ -133,6 +136,11 @@ void WeighDown(const float reset);
 	
 /** use the VSH2_VOICE_* flags above. */
 void PlayVoiceClip(const char[] voiceclip, const int flags);
+	
+void SpeedThink(const float iota, const float minspeed=100.0);
+void GlowThink(const float decrease);
+bool SuperJumpThink(const float charging, const float jumpcharge);
+void WeighDownThink(const float weighdown_time, const float incr);
 ```
 
 ## VSH2 GameMode Natives
