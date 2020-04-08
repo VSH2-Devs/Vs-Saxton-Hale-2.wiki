@@ -106,6 +106,11 @@ float flLastShot
 ```
 - get/set the last time a player fired/swung their weapon
 
+```c++
+float flMusicTime
+```
+- currently unused.
+
 ### Methods
 ```c++
 BaseFighter(const int ind, bool uid=false)
@@ -221,6 +226,16 @@ int ShootRocket(bool bCrit=false, float vPosition[3], float vAngles[3], const fl
 void Heal(const int health, bool on_hud=false)
 ```
 - heals the player with option to show the health gained on the hud.
+
+```c++
+void void PlayMusic(const float vol);
+```
+- starts playing music to the player, `vol` for volume.
+
+```c++
+void void StopMusic();
+```
+- stop music that is playing to the player.
 
 ## methodmap BaseBoss - derives from `BaseFigher`, this is the methodmap all bosses (must) inherit from
 ### Properties
