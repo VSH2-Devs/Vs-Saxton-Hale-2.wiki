@@ -168,6 +168,10 @@ int VSH2GameMode_GetTotalRedPlayers();
 int VSH2GameMode_GetBosses(VSH2Player[] bosses, bool balive=true);
 int VSH2GameMode_GetFighters(VSH2Player[] redplayers, bool balive=true);
 int VSH2GameMode_GetMinions(VSH2Player[] minions, bool balive=true);
+int VSH2GameMode_GetBossesByType(VSH2Player[] bosses, const int type, bool balive=true);
+
+/// has the `players` array sorted by DESCENDING order (first index is highest queue).
+int VSH2GameMode_GetQueue(VSH2Player[] players);
 
 void VSH2GameMode_SearchForItemPacks();
 void VSH2GameMode_UpdateBossHealth();
@@ -200,6 +204,11 @@ int VSH2_GetRandomBossType(int[] boss_filter, int filter_size=0);
 StringMap VSH2_GetBossIDs(bool registered_only=false);
 ```
 - returns a StringMap of the bosses and their IDs. Set `registered_only` to true if you just need the IDs of custom-addon bosses. **The given StringMap must be freed when done with**.
+
+```c
+int VSH2_GetBossID(const char boss_name[MAX_BOSS_NAME_SIZE]);
+```
+- Returns the ID of a specific bossname, useful for example finding IDs of companions bosses at runtime.
 
 ```c
 void VSH2_StopMusic(bool reset_time=true);
@@ -283,6 +292,9 @@ OnBossEquippedPost,
 OnPlayerTakeFallDamage,
 OnSoundHook,
 OnRoundStart,
+OnHelpMenu,
+OnHelpMenuSelect,
+OnDrawGameTimer,
 ```
 
 ## VSH2HookCB (function typeset)
@@ -432,6 +444,16 @@ function void (const VSH2Player player, char sample[PLATFORM_MAX_PATH], int& cha
 
 /// OnRoundStart
 function void (const VSH2Player[] bosses, const int boss_count, const VSH2Player[] red_players, const int red_count);
+
+/// OnHelpMenu
+function void (const VSH2Player player, Menu menu);
+
+/// OnHelpMenuSelect
+function void (const VSH2Player player, Menu menu, int selection);
+
+/// OnDrawGameTimer
+function Action (int& seconds);
+function void (int& seconds);
 ```
 
 ## VSH2 Hook Natives
