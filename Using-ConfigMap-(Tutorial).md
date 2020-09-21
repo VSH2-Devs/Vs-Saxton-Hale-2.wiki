@@ -163,6 +163,7 @@ Here's a better example to explain how `<enum>` and `<ENUM>` work:
 ## Usage within VSH2
 Within VSH2, `ConfigMap` is used (and useful) for a variety of different subsystems that make VSH2 do what it does best. A good example is managing the general download list inside `vsh2.cfg`:
 
+[Link To Code](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/blob/c61d41980d51642b9f3871b3bdc9e3b181e00e02/addons/sourcemod/scripting/modules/handler.sp#L23-L46)
 ```c
 char download_keys[][] = {
 	"downloads.sounds",
@@ -192,6 +193,7 @@ for( int i; i<sizeof(download_keys); i++ ) {
 
 As you can see, `ConfigMap` really helps create quick download management compared to `KeyValues`. How about another example using the VSH2 help panels for the TF2 player classes?
 
+[Link to Code](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/blob/c61d41980d51642b9f3871b3bdc9e3b181e00e02/addons/sourcemod/scripting/modules/base.sp#L539-L560)
 ```c
 static char class_help[][] = {
 	"help.unknown",
