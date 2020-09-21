@@ -67,11 +67,6 @@ int iUberTarget
 - get/set the target of a medic's uber, (use userid when setting this property)
 
 ```c++
-int bGlow
-```
-- get/set if a player glows/outlines
-
-```c++
 int iShieldDmg
 ```
 - get/set the amount of damage done when not having a shield, this property is primarily to track demoman shield regeneration.
@@ -277,12 +272,7 @@ int iDifficulty
 ```c++
 bool bIsBoss
 ```
-- get/set if a player is a boss.
-
-```c++
-bool bSetOnSpawn
-```
-- get/set if a player is set to be a boss when they spawn (this is used in conjunction with `bIsBoss`)
+- get if a player is a boss.
 
 ```c++
 bool bUsedUltimate
@@ -517,6 +507,11 @@ BaseBoss hNextBoss
  void CheckArena(const bool type)
 ```
 - presets the Arena control point enable time.
+
+```c++
+ int GetQueue(BaseBoss[] players)
+```
+- populates a player array and sorts it by queue points.
 
 ```c++
  BaseBoss FindNextBoss()
