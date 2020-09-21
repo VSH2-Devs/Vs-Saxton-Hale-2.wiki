@@ -103,3 +103,118 @@ switch( cfg.GetKeyValType(str_key) ) {
 ```
 
 ### Converting to `int` & `float`
+For converting to the numerical types, we have two methods:
+```c
+int GetInt(const char[] key_path, int& i, int base=10);
+int GetFloat(const char[] key_path, float& f);
+```
+
+Both `GetInt` & `GetFloat` return the number of characters read to create the number value. With `GetInt`, you get an optional numerical base so that one could parse non-decimal values like hexadecimal, octal, binary, or custom.
+
+### Automatic Key Enumeration
+Sometimes we can't always give a clear name for a key, the typical option is to just numerically name the key (such as):
+```ini
+"0": "value"
+"1": "value"
+"2": "value"
+"4": "value"
+```
+
+A feature not present in `KeyValues` is a special token (two actually!) that help automate the 0-4 values within the keys. Simple use the token `<enum>` in place of the number key!:
+```ini
+"<enum>": "value"    /// key of 0
+"<enum>": "value"    /// key of 1
+"<enum>": "value"    /// key of 2
+"<enum>": "value"    /// key of 3
+```
+
+There are two tokens specifically to help with this
+* `<enum>` which is local to a (sub)section only.
+* `<ENUM>` which preserves its number value across all sections.
+
+Here's a better example to explain how `<enum>` and `<ENUM>` work:
+```ini
+"root": {
+    "<ENUM>": "value"    /// key of 0
+    "subsection1": {
+        "<enum>": "value"    /// key of 0
+        "<enum>": "value"    /// key of 1
+        "<enum>": "value"    /// key of 2
+    }
+    "<ENUM>": "value"    /// key of 1
+    "subsection2": {
+        "<enum>": "value"    /// key of 0
+        "<enum>": "value"    /// key of 1
+        "subsubsection1": {
+            "<enum>": "value" /// key of 0
+            "<enum>": "value" /// key of 1
+        }
+        "<enum>": "value"    /// key of 2
+        "<ENUM>": "value"    /// key of 2
+    }
+    "<ENUM>": "value"    /// key of 3
+}
+"<ENUM>": {    /// key of 4
+    ...
+}
+```
+
+
+## Usage within VSH2
+Within VSH2, `ConfigMap` is used (and useful) for a variety of different subsystems that make VSH2 do what it does best. A good example is managing the general download list inside `vsh2.cfg`:
+
+```c
+char download_keys[][] = {
+	"downloads.sounds",
+	"downloads.models",
+	"downloads.materials"
+};
+
+for( int i; i<sizeof(download_keys); i++ ) {
+	ConfigMap download_map = g_vsh2.m_hCfg.GetSection(download_keys[i]);
+	if( download_map != null ) {
+		for( int n; n<download_map.Size; n++ ) {
+			char index[10];
+			Format(index, sizeof(index), "%i", n);
+			int value_size = download_map.GetSize(index);
+			char[] filepath = new char[value_size];
+			if( download_map.Get(index, filepath, value_size) ) {
+				switch( i ) {
+					case 0: PrepareSound(filepath);
+					case 1: PrepareModel(filepath);
+					case 2: PrepareMaterial(filepath);
+				}
+			}
+		}
+	}
+}
+```
+
+As you can see, `ConfigMap` really helps create quick download management compared to `KeyValues`. How about another example using the VSH2 help panels for the TF2 player classes?
+
+```c
+static char class_help[][] = {
+	"help.unknown",
+	"help.scout",
+	"help.sniper",
+	"help.soldier",
+	"help.demo",
+	"help.medic",
+	"help.heavy",
+	"help.pyro",
+	"help.spy",
+	"help.engie"
+};
+
+Panel panel = new Panel();
+TFClassType tfclass = TF2_GetPlayerClass(this.index);
+int len = g_vsh2.m_hCfg.GetSize(class_help[tfclass]);
+char[] helpstr = new char[len];
+g_vsh2.m_hCfg.Get(class_help[tfclass], helpstr, len);
+panel.SetTitle(helpstr);
+panel.DrawItem("Exit");
+panel.Send(this.index, HintPanel, 20);
+delete panel;
+```
+
+Just like with the download management, `ConfigMap` helps make the help panel easy and simple to read and maintain but also allows a server operator to change the help string as needed without having to recompile VSH2!
