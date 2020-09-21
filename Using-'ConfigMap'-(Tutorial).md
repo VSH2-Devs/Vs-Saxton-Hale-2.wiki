@@ -8,6 +8,10 @@ ConfigMap cfg = ConfigMap("configs/my_config.cfg");
 ```
 **Note**: the `sourcemod` folder is ALWAYS the root directory here.
 
+```c
+ConfigMap ConfigMap(const char[] filename);
+```
+
 Let's assume `my_config.cfg` has the following config data within it:
 ```ini
 "root" {
@@ -35,8 +39,18 @@ if( cfg.Get("root.kv1", value_str, value_len) > 0 ) {
     PrintToServer("%s", value_str);
 }
 ```
-The method `GetSize` ALWAYS returns the length of the string value + 1 to account for the NULL terminator.
-The method `Get` returns the number of characters written.
+The method `GetSize`
+```c
+int GetSize(const char[] key_path);
+```
+ALWAYS returns the length of the string value + 1 to account for the NULL terminator.
+
+
+The method `Get`
+```c
+int Get(const char[] key_path, char[] buffer, int buf_size);
+```
+returns the number of characters written.
 
 You probably noticed that to get `"value"`, we added a dot between "root" and "kv1", this is because `ConfigMap` let's you directly traverse sections to a specific key by using Python-style dot pathing.
 
@@ -45,6 +59,10 @@ You probably noticed that to get `"value"`, we added a dot between "root" and "k
 ### Grabbing Subsections
 The Python-style pathing makes for great convenience over `KeyValues` but sometimes you don't want to always have to traverse section after section within a single, hardcoded string. To save on this and save on the overhead of iterating subsections, you can also conveniently grab a subsection! Let's grab the `"subsection"` subsection in the next example:
 ```c
+ConfigMap GetSection(const char[] key_path);
+
+...
+
 ConfigMap subsection = cfg.GetSection("root.subsection");
 ```
 * **Note**: it's a good idea to check if a grabbed subsection is `null`.
@@ -54,6 +72,10 @@ By grabbing `subsection`, we easily access the value of `"subkey"` without too m
 
 ### Checking Value Types
 Sometimes we don't always know if a key is storing a section or a value or perhaps we want to allow the flexibility that a key could possibly _be_ either of those two. `ConfigMap` allows a developer to check the type of a key by using `GetKeyValType`.
+
+```c
+KeyValType GetKeyValType(const char[] key_path);
+```
 
 `GetKeyValType` returns 3 possible values within this enum:
 ```c
