@@ -218,7 +218,7 @@ gets the number of living red players.
 gets the HUD handle.
 
 #### `hHealthBar`
-gets the healthbar entity (use with VSHHealthBar methodmap).
+gets the healthbar entity (use with `VSHHealthBar` methodmap).
 
 ### Methods
 ```c
