@@ -403,22 +403,17 @@ int iSpecial
 - get/set the predetermined boss type to be used when a player becomes a boss (this is overrode if the player set their boss OR if the admin used the set special commands to forcefully change it. If `iSpecial` is -1, then it'll pick a random boss between 0 and `MAXBOSS` define)
 
 ```c++
-int iPlaying
+VSHHealthBar iHealthBar
 ```
-- gets the amount of LIVING, non-Boss players. Note, this property WILL count minions!
+- gets/set the healthbar (please don't touch this unless you know what you're doing)
 
 ```c++
-int iHealthBar
-```
-- get/set the healthbar entity index (please don't touch this unless you know what you're doing)
-
-```c++
-int iHealthBarState
+int iHealthBar.iState
 ```
 - get/set the state of the healthbar which usually just changes its color...
 
 ```c++
-int iHealthBarPercent
+int iHealthBar.iPercent
 ```
 - get/set the percentage byte of the health bar from 0 to 255, setting the health bar automatically clamps the value between 0 and 255 so you can set it with unsafe numbers if you care.
 
