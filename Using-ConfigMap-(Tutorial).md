@@ -159,6 +159,12 @@ Here's a better example to explain how `<enum>` and `<ENUM>` work:
 }
 ```
 
+### Automatic Value Enumeration
+So, what if we actually wanted something similar to `<enum>` but for values instead of keys?
+For that, we have local and global iota! For local iota, `<iota>` and for global iota `<IOTA>`. They work exactly the same as `<enum>/<ENUM>` but their purpose is for use as values rather than keys.
+
+* `<iota>` local to a (sub)section only.
+* `<IOTA>` preserves its number value across all sections.
 
 ## Usage within VSH2
 Within VSH2, `ConfigMap` is used (and useful) for a variety of different subsystems that make VSH2 do what it does best. A good example is managing the general download list inside `vsh2.cfg`:
