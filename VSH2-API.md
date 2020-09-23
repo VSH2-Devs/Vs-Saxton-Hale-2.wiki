@@ -143,6 +143,26 @@ bool SuperJumpThink(const float charging, const float jumpcharge);
 void WeighDownThink(const float weighdown_time, const float incr);
 ```
 
+
+## VSHHealthBar (methodmap)
+### Properties
+#### `entity`
+returns the entity index of the healthbar.
+
+#### `iState`
+get/set the state of the healthbar.
+
+#### `iPercent`
+get/set the visual percentage of the healthbar. Setting is clamped between 0 and 255.
+
+### Methods
+#### `SetHealthPercent`
+```c
+void SetHealthPercent(int total_health, int total_max_health);
+```
+* Sets the `iPercent` property by calculating the percentage using the total boss health and total max health.
+
+
 ## VSH2 GameMode Natives
 ```c
 int VSH2GameMode_GetPropInt(const char prop_name[64]);
@@ -182,6 +202,50 @@ Handle VSH2GameMode_GetHUDHandle();
 bool VSH2GameMode_IsVSHMap();
 ```
 For more information on the GameMode native functions, please see the [Internal GameMode Methods](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/wiki/VSH-2-Internal-API-Reference#methods-2).
+
+## VSH2GameMode (methodmap)
+### Properties
+#### `hNextBoss`
+gets the next player that will become a boss.
+
+#### `iTotalBossHealth`
+gets the total health (not max health) of all living bosses.
+
+#### `iLivingReds`
+gets the number of living red players.
+
+#### `hHUD`
+gets the HUD handle.
+
+#### `hHealthBar`
+gets the healthbar entity (use with VSHHealthBar methodmap).
+
+### Methods
+```c
+static int GetPropInt(const char prop_name[64]);
+static any GetPropAny(const char prop_name[64]);
+static float GetPropFloat(const char prop_name[64]);
+static void SetProp(const char prop_name[64], any value);
+
+static VSH2Player GetRandomBoss(const bool is_alive);
+static VSH2Player GetBossByType(const bool is_alive, const int boss_type);
+
+static int CountMinions(const bool is_alive);
+static int CountBosses(const bool is_alive);
+
+static int GetBosses(VSH2Player[] bosses, bool balive=true);
+static int GetFighters(VSH2Player[] redplayers, bool balive=true);
+static int GetMinions(VSH2Player[] minions, bool balive=true);
+static int GetBossesByType(VSH2Player[] bosses, const int type, bool balive=true);
+static int GetQueue(VSH2Player[] players);
+
+static void SearchForItemPacks();
+static void UpdateBossHealth();
+static void SelectBossType();
+static bool IsVSHMap();
+```
+
+
 
 ## General VSH2 Natives
 ```c
