@@ -32,7 +32,7 @@ Let's try to get the value of key `"kv1"` which will be a string value of `"valu
 
 The best practices of doing this is using a dynamic character array, we first retrieve the size of the value, create the array, then populate the array.
 
-```c
+```c++
 int value_len = cfg.GetSize("root.kv1");
 char[] value_str = new char[value_len];
 if( cfg.Get("root.kv1", value_str, value_len) > 0 ) {
@@ -173,7 +173,7 @@ For that, we have local and global iota! For local iota, `<iota>` and for global
 Within VSH2, `ConfigMap` is used (and useful) for a variety of different subsystems that make VSH2 do what it does best. A good example is managing the general download list inside `vsh2.cfg`:
 
 [Link To Code](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/blob/develop/addons/sourcemod/scripting/modules/handler.sp#L23-L46)
-```c
+```c++
 char download_keys[][] = {
 	"downloads.sounds",
 	"downloads.models",
@@ -203,7 +203,7 @@ for( int i; i<sizeof(download_keys); i++ ) {
 As you can see, `ConfigMap` really helps create quick download management compared to `KeyValues`. How about another example using the VSH2 help panels for the TF2 player classes?
 
 [Link to Code](https://github.com/VSH2-Devs/Vs-Saxton-Hale-2/blob/develop/addons/sourcemod/scripting/modules/base.sp#L539-L560)
-```c
+```c++
 static char class_help[][] = {
 	"help.unknown",
 	"help.scout",
