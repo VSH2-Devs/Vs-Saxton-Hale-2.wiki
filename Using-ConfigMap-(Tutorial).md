@@ -56,6 +56,9 @@ You probably noticed that to get `"value"`, we added a dot between "root" and "k
 
 **WARNING: if you have a key that uses a dot in it (like a URL or something), you must access it by using `\.` or you glitch/mistraverse the pathing.**
 
+If you're trying to access a key such as "mywebsite.com", then you'd have to use a string like "mywebsite\.com" to access the value.
+
+
 ### Grabbing Subsections
 The Python-style pathing makes for great convenience over `KeyValues` but sometimes you don't want to always have to traverse section after section within a single, hardcoded string. To save on this and save on the overhead of iterating subsections, you can also conveniently grab a subsection! Let's grab the `"subsection"` subsection in the next example:
 ```c
