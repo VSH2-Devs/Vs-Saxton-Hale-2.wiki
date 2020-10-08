@@ -4,7 +4,7 @@ Created as a less convoluted and more performant alternative to `KeyValues`, `Co
 # API & Examples
 Firstly, `ConfigMap` can only be used on text files, which is what we first use to construct a `ConfigMap` root handle:
 ```c
-ConfigMap cfg = ConfigMap("configs/my_config.cfg");
+ConfigMap cfg = new ConfigMap("configs/my_config.cfg");
 ```
 **Note**: the `sourcemod` folder is ALWAYS the root directory here.
 
