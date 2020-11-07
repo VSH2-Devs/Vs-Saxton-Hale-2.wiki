@@ -120,10 +120,10 @@ Sometimes we can't always give a clear name for a key, the typical option is to 
 "0": "value"
 "1": "value"
 "2": "value"
-"4": "value"
+"3": "value"
 ```
 
-A feature not present in `KeyValues` is a special token (two actually!) that help automate the 0-4 values within the keys. Simple use the token `<enum>` in place of the number key!:
+A feature not present in `KeyValues` is a special token (two actually!) that help automate the 0-3 values within the keys. Simple use the token `<enum>` in place of the number key!:
 ```ini
 "<enum>": "value"    /// key of 0
 "<enum>": "value"    /// key of 1
