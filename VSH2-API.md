@@ -104,7 +104,7 @@ int GetAmmoTable(const int wepslot);
 void SetAmmoTable(const int wepslot, const int amount);
 int GetClipTable(const int wepslot);
 void SetClipTable(const int wepslot, const int amount);
-	
+
 int GetHealTarget();
 VSH2Player GetHealPatient();
 bool IsNearDispenser();
@@ -118,7 +118,7 @@ void Heal(const int health, bool on_hud=false);
 
 void PlayMusic(const float vol=100.0);
 void StopMusic();
-	
+
 /// Boss oriented methods
 void ConvertToBoss();
 void GiveRage(const int damage);
@@ -127,16 +127,16 @@ void DoGenericStun(const float rageDist);
 void StunPlayers(float rage_dist, float stun_time=5.0);
 void StunBuildings(float rage_dist, float sentry_stun_time=8.0);
 void RemoveAllItems();
-	
+
 bool GetName(const char buffer[MAX_BOSS_NAME_SIZE]);
 bool SetName(const char name[MAX_BOSS_NAME_SIZE]);
-	
+
 void SuperJump(const float power, const float reset);
 void WeighDown(const float reset);
-	
+
 /** use the VSH2_VOICE_* flags above. */
 void PlayVoiceClip(const char[] voiceclip, const int flags);
-	
+
 void SpeedThink(const float iota, const float minspeed=100.0);
 void GlowThink(const float decrease);
 bool SuperJumpThink(const float charging, const float jumpcharge);
@@ -279,6 +279,11 @@ void VSH2_StopMusic(bool reset_time=true);
 ```
 - Stops the current background music, set `reset_time` to false if you don't want another song to immediately play.
 
+```c
+ConfigMap VSH2_GetConfigMap();
+```
+- Returns the internal ConfigMap instance.
+
 ## VSH2 Hook Types (anonymous enum)
 ```
 OnCallDownloads,
@@ -358,6 +363,7 @@ OnSoundHook,
 OnRoundStart,
 OnHelpMenu,
 OnHelpMenuSelect,
+OnPlayerClimb,
 OnDrawGameTimer,
 ```
 
@@ -414,7 +420,7 @@ function void (const VSH2Player attacker, const int building, Event event);
  * OnBossDealDamage_OnHitDeadRinger -> hitting a spy that has Dead Ringer.
  * OnBossDealDamage_OnHitCloakedSpy -> hitting a spy that is cloaked.
  * OnBossDealDamage_OnHitShield -> hitting a player equipped with demoknight shield or razorback.
- * 
+ *
  * OnBossTakeDamage_OnStabbed -> boss got backstabbed!
  * OnBossTakeDamage_OnTelefragged -> boss got telefragged
  * OnBossTakeDamage_OnSwordTaunt -> boss got hit by a demo sword swing taunt.
@@ -469,6 +475,9 @@ function void (char song[PLATFORM_MAX_PATH], float& time, const VSH2Player playe
 function Action (char cappers[MAXPLAYERS+1], const int team);
 function void (char cappers[MAXPLAYERS+1], const int team);
 
+function Action (char cappers[MAXPLAYERS+1], const int team, VSH2Player[] cappers, const int capper_count);
+function void (char cappers[MAXPLAYERS+1], const int team, VSH2Player[] cappers, const int capper_count);
+
 /// OnCallDownloads
 function Action ();
 function void ();
@@ -518,6 +527,10 @@ function void (const VSH2Player player, Menu menu, int selection);
 /// OnDrawGameTimer
 function Action (int& seconds);
 function void (int& seconds);
+
+/// OnPlayerClimb
+function Action (const VSH2Player player, const int weapon, float& upwardvel, float& health, bool& attackdelay);
+function void (const VSH2Player player, const int weapon, float& upwardvel, float& health, bool& attackdelay);
 ```
 
 ## VSH2 Hook Natives
@@ -548,7 +561,8 @@ void DownloadSoundList(const char[][] file_list, int size);
 void PrecacheSoundList(const char[][] file_list, int size);
 void PrepareMaterial(const char[] matpath);
 void DownloadMaterialList(const char[][] file_list, int size);
-int PrepareModel(const char[] model_path, bool model_only = false);
+int  PrepareModel(const char[] model_path, bool model_only = false);
 bool IsStockSound(char sample[PLATFORM_MAX_PATH]);
 bool IsVoiceLine(char sample[PLATFORM_MAX_PATH]);
+int  ShuffleIndex(const int size, const int curr_index);
 ```
