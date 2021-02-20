@@ -49,7 +49,7 @@ public void MyCustomBoss_OnBossCalcHealth(const VSH2Player player, int& max_heal
 {
 	int new_health;
 	for( int n=MaxClients; n; n-- ) {
-		if( !IsClientValid(n) || !IsPlayerAlive(n) || IsClientObserver(n) || VSH2Player(n).bIsBoss )
+		if( !IsClientValid(n) || !IsPlayerAlive(n) || IsClientObserver(n) || VSH2Player(n).GetPropInt("bIsBoss") )
 			continue;
 		new_health += GetEntProp(n, Prop_Data, "m_iMaxHealth");
 	}
