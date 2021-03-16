@@ -403,6 +403,10 @@ int iSpecial
 - get/set the predetermined boss type to be used when a player becomes a boss (this is overrode if the player set their boss OR if the admin used the set special commands to forcefully change it. If `iSpecial` is -1, then it'll pick a random boss between 0 and `MAXBOSS` define)
 
 ```c++
+int iPrevSpecial
+``` - get/set the previous `iSpecial` from the round before.
+
+```c++
 VSHHealthBar iHealthBar
 ```
 - gets/set the healthbar (please don't touch this unless you know what you're doing)
