@@ -208,9 +208,7 @@ for( int i; i<sizeof(download_keys); i++ ) {
 	ConfigMap download_map = g_vsh2.m_hCfg.GetSection(download_keys[i]);
 	if( download_map != null ) {
 		for( int n; n<download_map.Size; n++ ) {
-			char index[10];
-			Format(index, sizeof(index), "%i", n);
-			int value_size = download_map.GetSize(index);
+			int value_size = download_map.GetIntKeySize(n);
 			char[] filepath = new char[value_size];
 			if( download_map.Get(index, filepath, value_size) ) {
 				switch( i ) {
