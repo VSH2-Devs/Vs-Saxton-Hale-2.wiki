@@ -72,6 +72,16 @@ int iShieldDmg
 - get/set the amount of damage done when not having a shield, this property is primarily to track demoman shield regeneration.
 
 ```c++
+int iClimbs
+```
+- get/set the amount of climbs a player did.
+
+```c++
+TFClassType iTFClass
+```
+- gets the player's TF2 class.
+
+```c++
 bool bIsMinion
 ```
 - get/set if a player is a minion to a boss (use in conjunction with `iOwnerBoss` so you can identify what boss made this player into a minion).
@@ -104,7 +114,7 @@ float flLastShot
 ```c++
 float flMusicTime
 ```
-- currently unused.
+- get/set the amount of time a song is (this is for setting how long background music is) to the player.
 
 ### Methods
 ```c++
@@ -163,7 +173,7 @@ int getAmmotable(const int wepslot)
 - teleports a player to spawn, depending what team spawn.
 
 ```c++
- void IncreaseHeadCount()
+ void IncreaseHeadCount(bool addhealth=true, int head_count=1)
 ```
 - if using demoman swords, increases the head count and applies the buff
 
@@ -218,12 +228,12 @@ int ShootRocket(bool bCrit=false, float vPosition[3], float vAngles[3], const fl
 - shoots a rocket-like, arc-able projectile from the player.
 
 ```c++
-void Heal(const int health, bool on_hud=false)
+void Heal(const int health, bool on_hud=false, bool overridehp=false, int overheal_limit=0)
 ```
 - heals the player with option to show the health gained on the hud.
 
 ```c++
-void void PlayMusic(const float vol);
+void PlayMusic(const float vol, const char[] override="");
 ```
 - starts playing music to the player, `vol` for volume.
 
@@ -248,11 +258,6 @@ int iMaxHealth
 int iBossType
 ```
 - get/set the Boss type, it's extremely important to set the player's boss type when making them into a boss.
-
-```c++
-int iClimbs
-```
-- get/set the amount of climbs a boss did (this is for limiting the amount of climbing bosses can do)
 
 ```c++
 int iStabbed
@@ -335,7 +340,7 @@ Or even better, make your own if necessary.
 ```c++
  void DoGenericStun(const float rageDist)
 ```
-- generic rage stun that's commonly used by many VSH/FF2 bosses but as a function. TODO: add modifiable stun time as argument. `rageDist` specifies the max distance radius, anyone (players, buildings) within the radius will be stunned.
+- generic rage stun that's commonly used by many VSH/FF2 bosses but as a function. `rageDist` specifies the max distance radius, anyone (players, buildings) within the radius will be stunned.
 
 ```c++
  void RemoveAllItems()
@@ -487,63 +492,68 @@ float flMusicTime
 - get/set the amount of time a song is (this is for setting how long background music is)
 
 ```c++
+float flRoundStartTime
+```
+- gets the time when the round started. Unchanged until next round starts.
+
+```c++
 BaseBoss hNextBoss
 ```
 - get/set the handle of a `BaseBoss` instance to be the next chosen boss player (**ALWAYS CHECK IF THIS IS 0**). **THIS IS NOT A HANDLE TYPE**.
 
 ### Methods
 ```c++
- BaseBoss GetRandomBoss(const bool balive)
+BaseBoss GetRandomBoss(const bool balive)
 ```
 - gets a random boss and allows you to get a living or dead boss
 
 ```c++
- BaseBoss GetBossByType(const bool balive, const int type)
+BaseBoss GetBossByType(const bool balive, const int type)
 ```
 - this is the same as `GetRandomBoss` but it allows you to also get a random boss by type.
 
 ```c++
- void CheckArena(const bool type)
+void CheckArena(const bool type)
 ```
 - presets the Arena control point enable time.
 
 ```c++
- int GetQueue(BaseBoss[] players)
+int GetQueue(BaseBoss[] players)
 ```
 - populates a player array and sorts it by queue points.
 
 ```c++
- BaseBoss FindNextBoss()
+BaseBoss FindNextBoss()
 ```
 - gets the player that will become the next boss via queue points.
 
 ```c++
- int CountMinions(const bool balive)
+int CountMinions(const bool balive, BaseBoss ownerboss=0)
 ```
 - counts all players that have `bIsMinion` set to true and allows you to count living or dead.
 
 ```c++
- int CountBosses(const bool balive)
+int CountBosses(const bool balive)
 ```
 - same as `CountMinions` but for bosses, you check if you want to count only living bosses.
 
 ```c++
- int GetTotalBossHealth()
+int GetTotalBossHealth()
 ```
 - returns the total current boss health of each individual boss.
 
 ```c++
- void SearchForItemPacks()
+void SearchForItemPacks()
 ```
 - scans the map for ammo and health packs to replace and if there's none, it'll spawn health and ammo packs in the player spawn.
 
 ```c++
- void UpdateBossHealth()
+void UpdateBossHealth()
 ```
 - self explanatory, gets the total boss health and does a percentage calculation between 0 and 255 and sets the healthbar based on that.
 
 ```c++
- void GetBossType()
+void GetBossType()
 ```
 - sets the next boss type for the new round. This is only called in `RoundStart` event.
 
@@ -563,16 +573,16 @@ void CheckTeleToSpawn()
 - checks if the map requires that bosses be teleported to spawn if they hit a `trigger_hurt`.
 
 ```c++
-int GetBosses(BaseBoss[] bossarray, const bool balive)
+static int GetBosses(BaseBoss[] bossarray, const bool balive)
 ```
 - gets bosses by filling in a buffer and returns the amount of bosses filled into the buffer, can also filter by living bosses.
 
 ```c++
-int GetFighters(BaseBoss[] redarray, const bool balive)
+static int GetFighters(BaseBoss[] redarray, const bool balive)
 ```
 - gets the RED players by filling in a buffer and returns the amount of RED players filled into the buffer, can also filter by living players.
 
 ```c++
-int GetMinions(BaseBoss[] marray, const bool balive)
+static int GetMinions(BaseBoss[] marray, const bool balive, BaseBoss ownerboss=0)
 ```
 - gets the minions by filling in a buffer and returns the amount of minions filled into the buffer, can also filter by living minions.
