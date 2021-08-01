@@ -409,7 +409,8 @@ int iSpecial
 
 ```c++
 int iPrevSpecial
-``` - get/set the previous `iSpecial` from the round before.
+```
+- get/set the previous `iSpecial` from the round before.
 
 ```c++
 VSHHealthBar iHealthBar
