@@ -31,7 +31,7 @@ public void OnLibraryAdded(const char[] name) {
 		}
 		char plugin_name_str[MAX_BOSS_NAME_SIZE];
 		my_boss.cfg.Get("boss.plugin name", plugin_name_str, sizeof(plugin_name_str));
-		my_boss.id = VSH2_RegisterPlugin("my_boss_name");
+		my_boss.id = VSH2_RegisterPlugin(plugin_name_str);
 	}
 }
 ```
