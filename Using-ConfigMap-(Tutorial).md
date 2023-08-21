@@ -117,18 +117,18 @@ Both `GetInt` & `GetFloat` return the number of characters read to create the nu
 ### Automatic Key Enumeration
 Sometimes we can't always give a clear name for a key, the typical option is to just numerically name the key (such as):
 ```ini
-"0": "value"
-"1": "value"
-"2": "value"
-"3": "value"
+"0" "value"
+"1" "value"
+"2" "value"
+"3" "value"
 ```
 
 A feature not present in `KeyValues` is a special token (two actually!) that help automate the 0-3 values within the keys. Simple use the token `<enum>` in place of the number key!:
 ```ini
-"<enum>": "value"    /// key of 0
-"<enum>": "value"    /// key of 1
-"<enum>": "value"    /// key of 2
-"<enum>": "value"    /// key of 3
+"<enum>" "value"    /// key of 0
+"<enum>" "value"    /// key of 1
+"<enum>" "value"    /// key of 2
+"<enum>" "value"    /// key of 3
 ```
 
 There are two tokens specifically to help with this
@@ -137,27 +137,27 @@ There are two tokens specifically to help with this
 
 Here's a better example to explain how `<enum>` and `<ENUM>` work:
 ```ini
-"root": {
-    "<ENUM>": "value"    /// key of 0
-    "subsection1": {
-        "<enum>": "value"    /// key of 0
-        "<enum>": "value"    /// key of 1
-        "<enum>": "value"    /// key of 2
+"root" {
+    "<ENUM>" "value"    /// key of 0
+    "subsection1" {
+        "<enum>" "value"    /// key of 0
+        "<enum>" "value"    /// key of 1
+        "<enum>" "value"    /// key of 2
     }
-    "<ENUM>": "value"    /// key of 1
-    "subsection2": {
-        "<enum>": "value"    /// key of 0
-        "<enum>": "value"    /// key of 1
-        "subsubsection1": {
-            "<enum>": "value" /// key of 0
-            "<enum>": "value" /// key of 1
+    "<ENUM>" "value"    /// key of 1
+    "subsection2" {
+        "<enum>" "value"    /// key of 0
+        "<enum>" "value"    /// key of 1
+        "subsubsection1" {
+            "<enum>" "value" /// key of 0
+            "<enum>" "value" /// key of 1
         }
-        "<enum>": "value"    /// key of 2
-        "<ENUM>": "value"    /// key of 2
+        "<enum>" "value"    /// key of 2
+        "<ENUM>" "value"    /// key of 2
     }
-    "<ENUM>": "value"    /// key of 3
+    "<ENUM>" "value"    /// key of 3
 }
-"<ENUM>": {    /// key of 4
+"<ENUM>" {    /// key of 4
     ...
 }
 ```
